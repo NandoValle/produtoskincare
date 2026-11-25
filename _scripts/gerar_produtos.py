@@ -35,6 +35,8 @@ SNAPSHOTS = DESTINO / "snapshots.json"
 EMAIL = "contato@produtoskincare.com.br"  # o mesmo de /canais.js
 
 LOJAS = {"amazon": "Amazon", "shopee": "Shopee", "mercadolivre": "Mercado Livre", "tiktok": "TikTok Shop"}
+# "na Amazon", mas "no Mercado Livre": a preposicao acompanha o genero do nome da loja.
+EM = {"amazon": "na", "shopee": "na", "mercadolivre": "no", "tiktok": "no"}
 PASSOS = {"limpeza": "Limpeza", "tratamento": "Tratamento (sérum)", "hidratacao": "Hidratante", "protetor": "Protetor solar"}
 ORDEM_PASSOS = ["limpeza", "tratamento", "hidratacao", "protetor"]
 TIPOS = {"oleosa": ("Pele oleosa", "/pele/oleosa/"), "seca": ("Pele seca", "/pele/seca/"), "mista": ("Pele mista", "/pele/mista/"),
@@ -76,7 +78,40 @@ def eh_busca(link):
 
 def link_loja(p):
     loja = LOJAS.get(p.get("plataforma"), "loja")
-    return ("Procurar na " if eh_busca(p.get("link")) else "Ver na ") + loja
+    em = EM.get(p.get("plataforma"), "na")
+    return ("Procurar " if eh_busca(p.get("link")) else "Ver ") + em + " " + loja
+
+
+def outras_lojas(p):
+    """O mesmo produto em outras lojas, a partir da lista "lojas" do produtos.json:
+        "lojas": [{"loja": "mercadolivre", "link": "https://...?matt_tool=..."}]
+    Só entra anúncio direto. Link de busca é descartado aqui de propósito: pela regra
+    do projeto, sem oferta conferida a ficha não aponta onde comprar. O preço e a data
+    continuam sendo os da loja do botão principal — estas lojas não têm preço conferido.
+    """
+    principal = p.get("plataforma")
+    itens = []
+    for x in p.get("lojas") or []:
+        link = (x.get("link") or "").strip()
+        nome = LOJAS.get(x.get("loja"))
+        if not link or not nome or x.get("loja") == principal or eh_busca(link):
+            continue
+        if any(nome == n for n, _, _ in itens):
+            continue
+        itens.append((nome, EM.get(x.get("loja"), "na"), link))
+    if not itens:
+        return ""
+    botoes = "\n".join(
+        f'<a class="pd-btn sec" href="{esc(l)}" target="_blank" rel="sponsored noopener" '
+        f'data-produto="{esc(p["nome"])}" data-loja="{esc(n)}">Ver {em} {esc(n)} ↗</a>'
+        for n, em, l in itens)
+    return f"""
+<div class="pd-outras">
+<p class="ig-nota">O mesmo produto em outra loja. O preço acima foi conferido na {esc(LOJAS.get(principal, "loja"))}; nestas, confira preço, vendedor e tamanho no próprio anúncio.</p>
+<div class="pd-btns">
+{botoes}
+</div>
+</div>"""
 
 
 SEU = {"limpeza": "o sabonete ou gel de limpeza", "tratamento": "o tratamento", "hidratacao": "o hidratante", "protetor": "o protetor solar"}
@@ -123,7 +158,7 @@ def caixa_compra(p, loja):
 <div class="pd-btns">
 <a class="pd-btn sec" href="{esc(p['link'])}" target="_blank" rel="sponsored noopener" data-produto="{esc(p['nome'])}">{esc(link_loja(p))} ↗</a>
 {secundarios}
-</div>
+</div>{outras_lojas(p)}
 <p class="ig-nota">Link de afiliado: se você comprar por ele, posso receber comissão, sem custo extra. Na busca, confira se é o mesmo produto, o vendedor e o tamanho.</p>
 </div>"""
     return f"""<div class="ig-caixa pd-compra">
@@ -134,7 +169,7 @@ def caixa_compra(p, loja):
 <div class="pd-btns">
 <a class="pd-btn" href="{esc(p['link'])}" target="_blank" rel="sponsored noopener" data-produto="{esc(p['nome'])}">{esc(link_loja(p))} ↗</a>
 {secundarios}
-</div>
+</div>{outras_lojas(p)}
 <p class="ig-nota">Link de afiliado: se você comprar por ele, posso receber comissão, sem custo extra. Confira vendedor, tamanho e condições no anúncio.</p>
 </div>"""
 
@@ -325,6 +360,7 @@ CSS = CSS_CONFERIDO + """
 .pd-criterio{font-size:.95rem;line-height:1.5;margin:0 0 8px;padding-left:12px;border-left:2px solid var(--linha-2)}
 .pd-criterio+.pd-preco{margin-top:16px}
 .pd-btns{display:flex;flex-wrap:wrap;gap:8px}
+.pd-outras{margin-top:18px;padding-top:14px;border-top:1px solid var(--linha-2)}
 .pd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--rosa);color:var(--sobre-rosa,#fff);font-weight:600;text-decoration:none}
 .pd-btn.sec{background:transparent;color:var(--tinta);border:1px solid var(--linha-2)}
 @media(prefers-color-scheme:dark){.pd-btn:not(.sec){color:#28131b}}
