@@ -61,3 +61,10 @@ No third-party image request is made by visitors. Illustrative only: no testimon
 - Files: `blog/<slug>/capa.mp4` (1280×720, H.264, no audio, 10 s loop) for `anvisa-cosmetovigilancia-notificacoes-130-2026`, `revisao-antioxidantes-topicos-fotoenvelhecimento-2026` and `skincare-brasileiro-biodiversidade-identidade-2026`.
 - Origin: a slow zoom in and back out of each article's own cover photo (`img/blog/<slug>-3840.webp`, listed above), rendered frame by frame with sub-pixel cropping; no new image content was generated. The cover photo stays as the video's poster.
 - Stored locally; no third-party video request is made by visitors.
+
+## Recortes de apoio da home (28/11/2026)
+
+Feitos por `_scripts/sonho.py` a partir de fotos que já estavam no repositório, todos com o mesmo tratamento "sonhador" (brilho difuso, pretos levantados, um pouco menos de saturação, leve tom quente). Nenhuma imagem de terceiros.
+
+- `img/passo-limpar.webp`, `img/passo-hidratar.webp`, `img/passo-proteger.webp` (1152×864) — seção "Três passos": de `img/direcao-de-arte/macro-gel-textura.jpg`, `img/cream-texture.webp` e `img/direcao-de-arte/rotina-manha.jpg`.
+- `img/mosaico-1.webp` a `img/mosaico-5.webp` (720×960) — seção "De perto": de `img/marca/botanica.webp`, `img/direcao-de-arte/maos-serum-swatches.jpg`, `img/direcao-de-arte/hero-card-4x5.jpg`, `img/direcao-de-arte/rotina-noite.jpg` e `img/marca/still-capa.webp`.
