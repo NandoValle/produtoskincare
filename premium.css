@@ -916,3 +916,7 @@ main:is([class],:not([class])) > :is(h2,section > h2,article > h2,article > sect
 
 /* Logo, opção A: em telas largas o monograma e o nome ficam um pouco maiores. */
 @media (min-width:1240px){.ps-monogram,.ps-topo .ps-monogram{width:42px;height:42px}.ps-brand{font-size:1.3125rem;gap:13px}}
+
+/* Título principal das páginas internas em Italiana (SIL OFL 1.1, fonts/Italiana-OFL.txt), como na home. */
+@font-face{font-family:'Italiana';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/italiana-400.woff2') format('woff2')}
+main h1{font-family:'Italiana',var(--fonte-display);font-weight:400;letter-spacing:-.01em}

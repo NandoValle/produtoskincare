@@ -9,4 +9,4 @@ O ajuste e feito por _scripts/ajustar_acentos_fonte.py.
 
 Italiana (SIL Open Font License 1.1, ver Italiana-OFL.txt).
 italiana-400.woff2: regular, subconjunto latin (U+0020-00FF e pontuacao tipografica), tirado de
-github.com/google/fonts/ofl/italiana sem alterar o desenho. Usada so nos titulos grandes da home.
+github.com/google/fonts/ofl/italiana sem alterar o desenho. Usada nos titulos grandes da home e no titulo principal das paginas internas.
