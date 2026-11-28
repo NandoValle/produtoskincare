@@ -540,3 +540,10 @@ html, body { overflow-x: clip; }
 
 /* Botão "Som do sonho" (sons.js) na home: usa as cores desta página em vez do rosa de reserva */
 #ps-som-sonho { --rosa: var(--gold); --sobre-rosa: var(--white); --papel: var(--white); --tinta: var(--lm-cafe); --linha-2: var(--line); --suave: var(--muted); --fonte-corpo: inherit; }
+
+/* Títulos grandes da home em Italiana (SIL OFL 1.1, fonts/Italiana-OFL.txt): só o h1 do topo e os
+   títulos de seção. Os demais títulos e números continuam em Cormorant Garamond. */
+@font-face { font-family: 'Italiana'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/italiana-400.woff2') format('woff2'); }
+.lm-hero h1, .lm .lm-titulo { font-family: 'Italiana', var(--serif); font-weight: 400; letter-spacing: -.01em; }
+.lm-hero h1 { font-size: clamp(34px, 3.9vw, 60px); }
+@media (max-width: 480px) { .lm-hero h1 { font-size: 1.875rem; } }
