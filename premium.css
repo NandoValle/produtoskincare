@@ -913,3 +913,6 @@ main:is([class],:not([class])) > :is(h2,section > h2,article > h2,article > sect
 
 /* Tabelas: cabeçalho como legenda, linhas separadas por fio */
 :where(main) :where(table) th{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+
+/* Logo, opção A: em telas largas o monograma e o nome ficam um pouco maiores. */
+@media (min-width:1240px){.ps-monogram,.ps-topo .ps-monogram{width:42px;height:42px}.ps-brand{font-size:1.3125rem;gap:13px}}
