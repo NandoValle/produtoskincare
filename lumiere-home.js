@@ -48,3 +48,16 @@
     window.PSAnalytics.evento('carta/' + a.getAttribute('data-carta'), 'Carta da home: ' + a.getAttribute('data-carta'));
   });
 })();
+
+/* Som do sonho na home (opcional): o sons.js injeta o botão "Som do sonho" e nada toca
+   até a pessoa ligar. Ligado, um clique discreto acompanha os botões e cartões, e um
+   tom suave de dois passos acompanha as respostas da carta. Tudo sintetizado, sem arquivo. */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var som = window.SonhoSom;
+    if (!som || !som.estaAtivo() || !ev.target.closest) return;
+    if (ev.target.closest('#ps-som-sonho')) return;
+    if (ev.target.closest('a[data-carta]')) { som.transicao(); return; }
+    if (ev.target.closest('.lm-btn, .lm-cartao, .lm-hero-link')) som.clique();
+  });
+})();

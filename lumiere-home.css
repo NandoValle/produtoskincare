@@ -537,3 +537,6 @@ html, body { overflow-x: clip; }
 }
 @media (hover: none) { .lm-mosaico-lista li:hover img { transform: none; } }
 @media (max-width: 560px) { .lm-mosaico-lista li { flex-basis: 62%; } }
+
+/* Botão "Som do sonho" (sons.js) na home: usa as cores desta página em vez do rosa de reserva */
+#ps-som-sonho { --rosa: var(--gold); --sobre-rosa: var(--white); --papel: var(--white); --tinta: var(--lm-cafe); --linha-2: var(--line); --suave: var(--muted); --fonte-corpo: inherit; }
