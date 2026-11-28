@@ -68,3 +68,4 @@ Feitos por `_scripts/sonho.py` a partir de fotos que já estavam no repositório
 
 - `img/passo-limpar.webp`, `img/passo-hidratar.webp`, `img/passo-proteger.webp` (1152×864) — seção "Três passos": de `img/direcao-de-arte/macro-gel-textura.jpg`, `img/cream-texture.webp` e `img/direcao-de-arte/rotina-manha.jpg`.
 - `img/mosaico-1.webp` a `img/mosaico-5.webp` (720×960) — seção "De perto": de `img/marca/botanica.webp`, `img/direcao-de-arte/maos-serum-swatches.jpg`, `img/direcao-de-arte/hero-card-4x5.jpg`, `img/direcao-de-arte/rotina-noite.jpg` e `img/marca/still-capa.webp`.
+- `img/ritual-face-sonho.webp`, `img/skincare-editorial-sonho.webp`, `img/tipo-oleosa-sonho.webp`, `img/tipo-seca-sonho.webp`, `img/tipo-mista-sonho.webp`, `img/tipo-normal-sonho.webp` — cópias das fotos de mesmo nome com o tratamento de `_scripts/sonho.py`, sem recorte. São as que a home mostra; os originais continuam no repositório e nas outras páginas. O retrato usa o brilho difuso mais leve.
