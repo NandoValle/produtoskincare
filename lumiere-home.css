@@ -540,3 +540,6 @@ html, body { overflow-x: clip; }
 
 /* Botão "Som do sonho" (sons.js) na home: usa as cores desta página em vez do rosa de reserva */
 #ps-som-sonho { --rosa: var(--gold); --sobre-rosa: var(--white); --papel: var(--white); --tinta: var(--lm-cafe); --linha-2: var(--line); --suave: var(--muted); --fonte-corpo: inherit; }
+
+/* Segunda frase dos títulos em itálico: usa o Cormorant Garamond itálico 500 que o site já serve */
+.lm-hero h1 span, .lm-titulo .lm-ouro { font-style: italic; letter-spacing: -0.02em; padding-right: .04em; }
