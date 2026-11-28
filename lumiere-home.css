@@ -529,8 +529,11 @@ html, body { overflow-x: clip; }
 .lm-mosaico-pe { margin: clamp(36px, 5vw, 64px) 0 0; text-align: center; }
 @media (max-width: 900px) {
   .lm-mosaico-lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 40px; padding-bottom: 8px; }
-  .lm-mosaico-lista li { flex: 0 0 62%; scroll-snap-align: center; }
+  .lm-mosaico-lista { scrollbar-width: none; }
+  .lm-mosaico-lista::-webkit-scrollbar { display: none; }
+  .lm-mosaico-lista li { flex: 0 0 31%; scroll-snap-align: center; }
   .lm-mosaico-lista li:nth-child(even) { margin-top: 0; }
   .lm-mosaico-circulo { align-self: center; }
 }
 @media (hover: none) { .lm-mosaico-lista li:hover img { transform: none; } }
+@media (max-width: 560px) { .lm-mosaico-lista li { flex-basis: 62%; } }
