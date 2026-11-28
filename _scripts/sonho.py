@@ -20,10 +20,22 @@ FOTOS = {
 }
 
 
-def sonho(im):
-    """Devolve a imagem com o tratamento sonhador."""
+# Fotos da home que já existiam: ganham uma cópia tratada (nome com "-sonho"), sem recorte.
+# O original fica intacto. O retrato leva o brilho mais leve para não lavar a pele.
+COPIAS = {
+    "img/ritual-face.webp": 0.16,
+    "img/skincare-editorial.webp": 0.24,
+    "img/tipo-oleosa.webp": 0.24,
+    "img/tipo-seca.webp": 0.24,
+    "img/tipo-mista.webp": 0.24,
+    "img/tipo-normal.webp": 0.24,
+}
+
+
+def sonho(im, forca=0.30):
+    """Devolve a imagem com o tratamento sonhador; forca é quanto do brilho difuso entra."""
     nevoa = im.filter(ImageFilter.GaussianBlur(im.width * 0.022))
-    brilho = Image.blend(im, ImageChops.screen(im, nevoa), 0.30)
+    brilho = Image.blend(im, ImageChops.screen(im, nevoa), forca)
     brilho = ImageEnhance.Color(brilho).enhance(0.93)
     r, g, b = brilho.split()
     r = r.point(lambda v: min(255, int(v * 0.935 * 1.015 + 15)))
@@ -36,6 +48,10 @@ def main():
     for destino, (origem, tamanho) in FOTOS.items():
         im = ImageOps.fit(Image.open(RAIZ / origem).convert("RGB"), tamanho, Image.LANCZOS)
         sonho(im).save(RAIZ / destino, "WEBP", quality=82)
+        print("ok", destino)
+    for origem, forca in COPIAS.items():
+        destino = origem.replace(".webp", "-sonho.webp")
+        sonho(Image.open(RAIZ / origem).convert("RGB"), forca).save(RAIZ / destino, "WEBP", quality=84)
         print("ok", destino)
 
 
