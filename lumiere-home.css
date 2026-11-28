@@ -508,3 +508,11 @@ html, body { overflow-x: clip; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 @media print { .lm-hero::before { display: none; } }
+
+/* Três passos: a versão curta da carta (cartões + o dado do ensaio) */
+.lm-trio-cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lm-trio-prova { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); margin-top: clamp(40px, 6vw, 80px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); }
+.lm-trio-numero { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(5rem, 13vw, 11rem); line-height: .85; letter-spacing: -0.04em; color: var(--gold); }
+.lm-trio-frase { margin: 0; max-width: 40rem; font-size: 1.125rem; line-height: 1.7; }
+.lm-trio-nota { margin: 14px 0 0; max-width: 40rem; font-size: 0.8125rem; line-height: 1.7; color: var(--muted); }
+@media (max-width: 900px) { .lm-trio-cartoes { grid-template-columns: 1fr; } .lm-trio-prova { grid-template-columns: 1fr; } }
