@@ -55,6 +55,26 @@
 .ig-nota{font-size:.88rem;color:var(--suave)}
 @media (max-width:420px){.rt-step{grid-template-columns:1fr}.rt-num{width:38px;height:38px;font-size:1.15rem}}
 @media (prefers-reduced-motion:no-preference){.rt-buy,.rt-chip{transition:background .15s}}
+
+/* Infográfico "A ordem, de relance": manhã e noite lado a lado, em trilho numerado */
+.rt-mapa{margin:32px 0 40px;padding:28px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio-md)}
+.rt-mapa figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-bottom:18px;border-bottom:1px solid var(--linha)}
+.rt-mapa figcaption strong{font-family:var(--fonte-display);font-weight:500;font-size:1.75rem;letter-spacing:-.025em}
+.rt-mapa figcaption span{font-size:.8125rem;color:var(--suave-2)}
+.rt-mapa-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:22px}
+.rt-mapa-tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px}
+.rt-mapa-tit a{font-family:var(--fonte-display);font-size:1.5rem;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--rosa)}
+.rt-mapa-tit small{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa)}
+.rt-mapa ol{margin:0;padding:0;list-style:none;counter-reset:rtm}
+.rt-mapa li{position:relative;counter-increment:rtm;display:flex;flex-direction:column;min-height:58px;padding:2px 0 16px 56px}
+.rt-mapa li::before{content:counter(rtm);position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--rosa);border-radius:50%;background:var(--papel);font-family:var(--fonte-display);font-size:1.25rem;color:var(--rosa)}
+.rt-mapa li:not(:last-child)::after{content:'';position:absolute;left:19px;top:38px;bottom:0;width:1px;background:var(--linha-2)}
+.rt-mapa li b{font-weight:600;font-size:.9375rem;line-height:1.35}
+.rt-mapa li span{font-size:.8125rem;color:var(--suave-2)}
+.rt-mapa-opc::before{border-style:dashed}
+.rt-mapa li:last-child{padding-bottom:0;min-height:38px}
+@media(max-width:560px){.rt-mapa{padding:22px 18px}.rt-mapa-grade{grid-template-columns:1fr}}
+@media print{.rt-mapa{break-inside:avoid}}
 </style>
 <!-- seo:inicio -->
 <meta property="og:type" content="article">
@@ -116,6 +136,11 @@
     <small id="pele-nota">Mostrando opções para todos os tipos de pele.</small>
     <small>Não sabe o seu tipo? <a href="/provador/">Faça o quiz do provador</a> ou leia <a href="/blog/como-saber-tipo-de-pele/">como saber seu tipo de pele</a>.</small>
   </div>
+
+  <figure class="rt-mapa" aria-labelledby="rt-mapa-leg">
+    <figcaption id="rt-mapa-leg"><strong>A ordem, de relance</strong><span>Círculo tracejado: passo opcional.</span></figcaption>
+    <div class="rt-mapa-grade"><div class="rt-mapa-col"><p class="rt-mapa-tit"><a href="#manha">Manhã</a><small>4 passos · cerca de 5 min</small></p><ol><li><b>Limpeza</b><span>Gel ou espuma</span></li><li class="rt-mapa-opc"><b>Sérum de vitamina C</b><span>Opcional</span></li><li><b>Hidratante</b><span>Textura leve</span></li><li><b>Protetor solar</b><span>FPS 50+</span></li></ol></div><div class="rt-mapa-col"><p class="rt-mapa-tit"><a href="#noite">Noite</a><small>4 passos · cerca de 7 min</small></p><ol><li><b>Demaquilante</b><span>Água micelar</span></li><li><b>Limpeza</b><span>O mesmo da manhã</span></li><li><b>Tratamento</b><span>Escolha um</span></li><li><b>Hidratante noturno</b><span>Mais encorpado</span></li></ol></div></div>
+  </figure>
 
   <section class="rt-sec" aria-labelledby="manha">
     <div class="rt-head"><h2 id="manha">Manhã</h2><span class="rt-label">4 passos · cerca de 5 min</span></div>
