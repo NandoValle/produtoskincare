@@ -7,6 +7,9 @@
   "name": "produtoskincare",
   "compatibility_date": "2026-11-08",
   "main": "./_worker/index.js",
+  // Pré-visualização de branches e PRs: o comando "wrangler preview" da Cloudflare exige este bloco,
+  // mesmo vazio. Sem ele o build de preview falha com "missing a `previews` block".
+  "previews": {},
   "assets": {
     // A raiz do repositório é o site. O que não deve ir ao ar está em .assetsignore.
     "directory": "./",
