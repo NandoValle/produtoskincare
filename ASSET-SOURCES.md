@@ -31,6 +31,13 @@ No third-party image request is made by visitors. Illustrative only: no testimon
 - Frames: text slides drawn by `_scripts/video_noticia.py` in the site's colors (slide texts in `_roteiros/<slug>.quadros.json`); no photos, logos or people.
 - Stored locally; no third-party video request is made by visitors.
 
+## 1-minute videos in the other posts and guides — added 2026-11-09 to 2026-11-25
+
+- Files: `blog/<slug>/video.mp4` (1080×1920, H.264 + AAC), `poster.jpg` and `legendas.vtt` in the 20 other posts with an "Assista" section: `esteroides-nao-declarados-cremes-jama`, `unilever-foco-beleza-economia-1-bilhao`, `pele-tem-sexo-estudo-nature`, `ozempic-face-gigantes-da-beleza` and 16 guides (`como-saber-tipo-de-pele`, `experimento-coletivo-01`, the three `mito-x-regra-*` episodes, `ordem-dos-produtos-skincare`, `protetor-solar-com-cor`, `protetor-solar-importancia`, `protetor-solar-pele-oleosa`, `retinol-como-comecar`, `rotina-de-skincare-barata`, `rotina-de-skincare-para-iniciantes`, `skincare-masculino`, `skincare-para-adolescentes`, `skincare-pele-negra`, `vitamina-c-skincare`).
+- Narration: AI-generated voice (ElevenLabs, voice "Bianca - Smooth and Sophisticated", model `eleven_v4`), reading the scripts in `_roteiros/<slug>.txt`. Each of these pages says, right below the player, that the narration voice is AI-generated.
+- Frames: text cards in the site's colors, one sentence of the script at a time (the look `_scripts/video_noticia_frases.py` draws); no photos, logos or people.
+- Stored locally; no third-party video request is made by visitors.
+
 ## News covers — generated 2026-11-09
 
 - Files: `img/blog/<slug>-3840.webp`, `-1600.webp`, `-800.webp` and `-og.jpg` (1200×675, social share preview, now the page's `og:image`).
