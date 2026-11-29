@@ -1,4 +1,4 @@
-"""Tratamento "sonhador" das fotos de apoio da home (mosaico e três passos).
+"""Tratamento "sonhador" das fotos de apoio da home (três passos e fotos que já existiam).
 
 Refaz os recortes a partir das fotos originais e aplica o mesmo tratamento a todos:
 brilho difuso (cópia desfocada somada em modo "screen"), pretos levantados,
@@ -12,11 +12,6 @@ FOTOS = {
     "img/passo-limpar.webp": ("img/direcao-de-arte/macro-gel-textura.jpg", (1152, 864)),
     "img/passo-hidratar.webp": ("img/cream-texture.webp", (1152, 864)),
     "img/passo-proteger.webp": ("img/direcao-de-arte/rotina-manha.jpg", (1152, 864)),
-    "img/mosaico-1.webp": ("img/marca/botanica.webp", (720, 960)),
-    "img/mosaico-2.webp": ("img/direcao-de-arte/maos-serum-swatches.jpg", (720, 960)),
-    "img/mosaico-3.webp": ("img/direcao-de-arte/hero-card-4x5.jpg", (720, 960)),
-    "img/mosaico-4.webp": ("img/direcao-de-arte/rotina-noite.jpg", (720, 960)),
-    "img/mosaico-5.webp": ("img/marca/still-capa.webp", (720, 960)),
 }
 
 

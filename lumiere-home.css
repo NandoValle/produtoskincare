@@ -515,28 +515,14 @@ html, body { overflow-x: clip; }
 .lm-trio-numero { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(5rem, 13vw, 11rem); line-height: .85; letter-spacing: -0.04em; color: var(--gold); }
 .lm-trio-frase { margin: 0; max-width: 40rem; font-size: 1.125rem; line-height: 1.7; }
 .lm-trio-nota { margin: 14px 0 0; max-width: 40rem; font-size: 0.8125rem; line-height: 1.7; color: var(--muted); }
-@media (max-width: 900px) { .lm-trio-cartoes { grid-template-columns: 1fr; } .lm-trio-prova { grid-template-columns: 1fr; } }
-
-/* Mosaico editorial: cinco fotos em arco, retângulo e círculo, em alturas alternadas */
-.lm-mosaico-lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; margin: 60px 0 0; padding: 0; list-style: none; }
-.lm-mosaico-lista li { overflow: hidden; background: var(--lm-areia-funda); border: 1px solid var(--line); }
-.lm-mosaico-lista li:nth-child(even) { margin-top: clamp(28px, 5vw, 72px); }
-.lm-mosaico-lista img { display: block; width: 100%; height: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 1.2s var(--ease); }
-.lm-mosaico-lista li:hover img { transform: scale(1.05); }
-.lm-mosaico-arco { border-radius: 999px 999px 0 0; }
-.lm-mosaico-circulo { border-radius: 50%; }
-.lm-mosaico-circulo img { aspect-ratio: 1/1; object-position: 50% 78%; }
-.lm-mosaico-pe { margin: clamp(36px, 5vw, 64px) 0 0; text-align: center; }
 @media (max-width: 900px) {
-  .lm-mosaico-lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 40px; padding-bottom: 8px; }
-  .lm-mosaico-lista { scrollbar-width: none; }
-  .lm-mosaico-lista::-webkit-scrollbar { display: none; }
-  .lm-mosaico-lista li { flex: 0 0 31%; scroll-snap-align: center; }
-  .lm-mosaico-lista li:nth-child(even) { margin-top: 0; }
-  .lm-mosaico-circulo { align-self: center; }
+  /* No celular os três cartões viram uma faixa de rolagem lateral, em vez de três telas empilhadas */
+  .lm-trio-cartoes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+  .lm-trio-cartoes::-webkit-scrollbar { display: none; }
+  .lm-trio-cartoes .lm-cartao { flex: 0 0 74%; scroll-snap-align: start; }
+  .lm-trio-prova { grid-template-columns: 1fr; }
 }
-@media (hover: none) { .lm-mosaico-lista li:hover img { transform: none; } }
-@media (max-width: 560px) { .lm-mosaico-lista li { flex-basis: 62%; } }
+@media (min-width: 561px) and (max-width: 900px) { .lm-trio-cartoes .lm-cartao { flex-basis: 40%; } }
 
 /* Botão "Som do sonho" (sons.js) na home: usa as cores desta página em vez do rosa de reserva */
 #ps-som-sonho { --rosa: var(--gold); --sobre-rosa: var(--white); --papel: var(--white); --tinta: var(--lm-cafe); --linha-2: var(--line); --suave: var(--muted); --fonte-corpo: inherit; }

@@ -61,3 +61,13 @@
     if (ev.target.closest('.lm-btn, .lm-cartao, .lm-hero-link')) som.clique();
   });
 })();
+
+/* Contagem de cliques nos pontos de entrada da home (GoatCounter, sem cookies): cada link com
+   data-home vira o evento "home/<nome>". Serve para comparar o botão do topo com os três passos. */
+(function () {
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-home]');
+    if (!a || !window.PSAnalytics) return;
+    window.PSAnalytics.evento('home/' + a.getAttribute('data-home'), 'Home: ' + a.getAttribute('data-home'));
+  });
+})();
