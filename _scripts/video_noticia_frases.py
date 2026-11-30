@@ -197,6 +197,22 @@ CSS_VIDEO = (".video-wrap{margin:28px 0}.video-wrap h2{margin-top:0}.video-wrap 
              ".video-wrap summary{cursor:pointer;color:var(--rosa);font-weight:600}.video-wrap details p{margin:.6em 0}")
 
 
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+         "setembro", "outubro", "novembro", "dezembro"]
+
+
+def data_br(iso):
+    a, m, d = iso.split("-")
+    return f"{int(d)} de {MESES[int(m) - 1]} de {a}"
+
+
+def data_do_video(h):
+    """Data de publicação do vídeo. Reaproveita a que já está na página: rodar o script
+    de novo não deve reescrever a data de um vídeo que já saiu. Só vídeo novo usa hoje."""
+    achado = re.search(r'"@type": "VideoObject".*?"uploadDate": "(\d{4}-\d{2}-\d{2})', h, re.S)
+    return achado[1] if achado else datetime.date.today().isoformat()
+
+
 def atualizar_pagina(slug, nome, descricao, segundos, chamada="a notícia em 1 minuto"):
     """Põe (ou atualiza) o CSS, o JSON-LD VideoObject e a seção do vídeo na página do post."""
     pagina = RAIZ / "blog" / slug / "index.html"
@@ -204,8 +220,9 @@ def atualizar_pagina(slug, nome, descricao, segundos, chamada="a notícia em 1 m
     if ".video-wrap{" not in h:
         h = h.replace("</style>", CSS_VIDEO + "\n</style>", 1)
     url = f"https://produtoskincare.com.br/blog/{slug}/"
+    subiu_em = data_do_video(h)
     dados = {"@context": "https://schema.org", "@type": "VideoObject", "name": nome, "description": descricao,
-             "thumbnailUrl": url + "poster.jpg", "uploadDate": datetime.date.today().isoformat(),
+             "thumbnailUrl": url + "poster.jpg", "uploadDate": subiu_em,
              "contentUrl": url + "video.mp4", "duration": f"PT{round(segundos)}S", "inLanguage": "pt-BR"}
     bloco_ld = f'<script type="application/ld+json">{json.dumps(dados, ensure_ascii=False)}</script>'
     ld_antigo = re.compile(r'<script type="application/ld\+json">\{"@context": "https://schema.org", '
@@ -219,6 +236,7 @@ def atualizar_pagina(slug, nome, descricao, segundos, chamada="a notícia em 1 m
     narracao = "".join(f"<p>{html.escape(p, quote=False)}</p>" for p in paragrafos if p)
     secao = ('<section class="video-wrap" aria-labelledby="assista">\n'
              f'<h2 id="assista">Assista: {chamada}</h2>\n'
+             f'<p class="ig-nota">Vídeo publicado em {data_br(subiu_em)}.</p>\n'
              '<video controls preload="metadata" playsinline poster="poster.jpg" width="1080" height="1920">\n'
              '<source src="video.mp4" type="video/mp4">\n'
              '<track kind="captions" src="legendas.vtt" srclang="pt-BR" label="Português" default>\n'
