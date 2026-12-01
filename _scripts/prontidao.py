@@ -296,19 +296,29 @@ def passo_titulo(t, rel):
     return t[: m.start(1)] + html.escape(novo, quote=False) + t[m.end(1):]
 
 
+def descricao_curta(atual):
+    """A descrição com até 180 caracteres, cortada na última frase inteira.
+
+    O seo.py usa esta mesma função para montar o JSON-LD: ele roda antes deste script e,
+    sem ela, gravava a descrição ainda longa, que só era trocada pela curta na rodada seguinte."""
+    atual = atual.strip()
+    if len(atual) <= 180:
+        return atual
+    corte = atual[:180]
+    fim = max(corte.rfind(". "), corte.rfind("? "), corte.rfind("! "))
+    if fim >= 69:
+        return corte[: fim + 1]
+    return corte[:179].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def passo_descricao(t):
     m = re.search(r'<meta name="description" content="([^"]*)"', t)
     if not m:
         return t
     atual = html.unescape(m.group(1).strip())
-    if len(atual) <= 180:
+    novo = descricao_curta(atual)
+    if novo == atual:
         return t
-    corte = atual[:180]
-    fim = max(corte.rfind(". "), corte.rfind("? "), corte.rfind("! "))
-    if fim >= 69:
-        novo = corte[: fim + 1]
-    else:
-        novo = corte[:179].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
     return t[: m.start(1)] + html.escape(novo, quote=True) + t[m.end(1):]
 
 
