@@ -75,7 +75,7 @@ function checar(nome, ok, extra) { console.log(`${ok ? "OK   " : "FALHA"} ${nome
   }));
   checar("rodapé desktop: todas as colunas abertas, sem botões", rd.botoes === 0 && rd.abertas >= 5, JSON.stringify(rd));
 
-  // 6. Cards de tipo na home: o link fica numa linha.
+  // 6. Cards da home (3 passos + 4 tipos de pele): o link fica numa linha.
   // O cartão novo tem min-height 44 px e borda em cima, então a altura não diz se o texto quebrou.
   // Cada trecho de texto deve ocupar uma linha só (mais de um retângulo = quebrou).
   const linhas = await m.evaluate(() => [...document.querySelectorAll(".ps-card-link")].map(e => {
@@ -83,7 +83,7 @@ function checar(nome, ok, extra) { console.log(`${ok ? "OK   " : "FALHA"} ${nome
     while ((t = w.nextNode())) { if (!t.textContent.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); max = Math.max(max, [...r.getClientRects()].filter(x => x.width > 0).length); }
     return max;
   }));
-  checar("home 390px: link dos cards em uma linha", linhas.length === 4 && linhas.every(n => n === 1), linhas.join(","));
+  checar("home 390px: link dos cards em uma linha", linhas.length >= 7 && linhas.every(n => n === 1), linhas.join(","));
   checar("home 390px: sem rolagem lateral", await semRolagemLateral(m));
 
   // 7. Header desktop: uma linha só, sem estourar.
