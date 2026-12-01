@@ -11,7 +11,7 @@
   "use strict";
   var W = 1080, H = 1920, M = 96;
   var COR = { fundo: "#F7F2EC", papel: "#FDFBF7", tinta: "#17120E", suave: "#3A3028", linha: "#E4DBCE", rosa: "#755728", rosaClaro: "#F1E7D6" };
-  var DISPLAY = "'Cormorant Garamond', Georgia, serif", CORPO = "Manrope, 'Segoe UI', Arial, sans-serif";
+  var DISPLAY = "Fraunces, Georgia, serif", CORPO = "Inter, 'Segoe UI', Arial, sans-serif";
 
   function quebrar(ctx, texto, largura) {
     var linhas = [], atual = "";
@@ -75,7 +75,7 @@
 
   function gerar(dados) {
     var pronto = document.fonts && document.fonts.load
-      ? Promise.all([document.fonts.load("500 112px 'Cormorant Garamond'"), document.fonts.load("400 42px Manrope"), document.fonts.load("600 40px Manrope")]).catch(function () {})
+      ? Promise.all([document.fonts.load("500 112px Fraunces"), document.fonts.load("400 42px Inter"), document.fonts.load("600 40px Inter")]).catch(function () {})
       : Promise.resolve();
     return pronto.then(function () {
       var c = desenhar(dados);

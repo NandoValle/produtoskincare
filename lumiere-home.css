@@ -1,6 +1,6 @@
 /* Home no visual "Lumière" (alabastro, café e ouro). Carrega depois de /premium-home.css:
    troca os tokens de cor e desenha as seções lm-*. Cabeçalho, menu e rodapé seguem os do site.
-   Fontes: as do site (Cormorant 500 e Manrope). Sem itálico: o destaque dos títulos é a cor. */
+   Fontes: as do site (Fraunces nos títulos e Inter no texto). Sem itálico: o destaque dos títulos é a cor. */
 :root {
   --paper: #F7F2EC;
   --white: #FDFBF8;
@@ -103,7 +103,7 @@ html, body { overflow-x: clip; }
 .lm-confianca strong { font: 500 1.4375rem/1.2 var(--serif); }
 .lm-confianca span { font-size: 0.75rem; line-height: 1.7; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
 
-/* 03b carta aberta (carta de vendas da home). Corpo em Manrope; Cormorant só em título,
+/* 03b carta aberta (carta de vendas da home). Corpo em Inter; Fraunces só em título,
    frase de destaque e assinatura (sem circunflexo, que sai deslocado nessa fonte). */
 .lm-carta { padding-top: clamp(56px, 7vw, 110px); background: linear-gradient(180deg, var(--paper) 0%, var(--champagne) 38%, var(--champagne) 100%); }
 .lm-carta-folha { position: relative; max-width: 860px; margin-inline: auto; padding: clamp(40px, 6.4vw, 92px) clamp(24px, 6.6vw, 100px) clamp(36px, 5vw, 72px); background: var(--white); border: 1px solid var(--line); box-shadow: 0 70px 120px -80px rgba(84,60,32,.6); }
@@ -527,10 +527,8 @@ html, body { overflow-x: clip; }
 /* Botão "Som do sonho" (sons.js) na home: usa as cores desta página em vez do rosa de reserva */
 #ps-som-sonho { --rosa: var(--gold); --sobre-rosa: var(--white); --papel: var(--white); --tinta: var(--lm-cafe); --linha-2: var(--line); --suave: var(--muted); --fonte-corpo: inherit; }
 
-/* Títulos grandes da home em Italiana (SIL OFL 1.1, fonts/Italiana-OFL.txt): só o h1 do topo e os
-   títulos de seção. Os demais títulos e números continuam em Cormorant Garamond. */
-@font-face { font-family: 'Italiana'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/italiana-400.woff2') format('woff2'); }
-.lm-hero h1, .lm .lm-titulo { font-family: 'Italiana', var(--serif); font-weight: 400; letter-spacing: -.01em; }
+/* Títulos grandes da home: Fraunces 400 (o mesmo do site, sem fonte extra). */
+.lm-hero h1, .lm .lm-titulo { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
 .lm-hero h1 { font-size: clamp(34px, 3.9vw, 60px); }
 @media (max-width: 480px) { .lm-hero h1 { font-size: 1.875rem; } }
 
@@ -550,3 +548,13 @@ html, body { overflow-x: clip; }
   .lm-exemplo-grade { grid-template-columns: 1fr; }
   .lm-naopreciso-acoes { flex-direction: column; align-items: stretch; }
 }
+
+/* Prova social (escondida até haver depoimento real com autorização). */
+.lm-prova { text-align: center; }
+.lm-prova .lm-titulo { margin: 22px auto 30px; }
+.lm-prova-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; max-width: 960px; margin: 0 auto; }
+.lm-prova-item { margin: 0; padding: 26px 24px; border: 1px solid var(--line); background: var(--paper); text-align: left; }
+.lm-prova-item blockquote { margin: 0; font: 400 21px/1.4 var(--serif); }
+.lm-prova-item blockquote p { margin: 0; }
+.lm-prova-item figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.lm-prova-nota { margin-top: 18px; font-size: 13px; color: var(--muted); }

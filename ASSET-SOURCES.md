@@ -11,7 +11,9 @@ Homepage photos are original generated images, stored locally. They replace the 
 - `img/tipo-normal.jpg` (1152×864) — Normal card: thin even lotion on porcelain.
 
 No third-party image request is made by visitors. Illustrative only: no testimonial, diagnosis, or endorsement is implied.
-- Cormorant Garamond 500: https://fonts.google.com/specimen/Cormorant+Garamond. Author and SIL OFL 1.1 license included in `fonts/Cormorant-OFL.txt`; source https://github.com/google/fonts/tree/main/ofl/cormorantgaramond.
+- Fraunces 400/500 e itálico 500: https://fonts.google.com/specimen/Fraunces, via Fontsource 5.3.0 (subconjunto latin). Licença SIL OFL 1.1 em `fonts/Fraunces-OFL.txt`. Títulos do site.
+- Inter 400/500/600/700: https://fonts.google.com/specimen/Inter, via Fontsource 5.3.0 (subconjunto latin). Licença SIL OFL 1.1 em `fonts/Inter-OFL.txt`. Texto do site.
+- Cormorant Garamond 500: https://fonts.google.com/specimen/Cormorant+Garamond. Author and SIL OFL 1.1 license included in `fonts/Cormorant-OFL.txt`; source https://github.com/google/fonts/tree/main/ofl/cormorantgaramond. Hoje só nos .ttf usados pelos scripts de imagem; o site não carrega mais.
 - Manrope 400 and 600: https://fonts.google.com/specimen/Manrope. Author and SIL OFL 1.1 license included in `fonts/Manrope-OFL.txt`; source https://github.com/google/fonts/tree/main/ofl/manrope.
 - Font files downloaded from Google Fonts CSS API and stored locally. No third-party font request is made by visitors.
 
@@ -76,4 +78,3 @@ Feitos por `_scripts/sonho.py` a partir de fotos que já estavam no repositório
 
 - `img/passo-limpar.webp`, `img/passo-hidratar.webp`, `img/passo-proteger.webp` (1152×864) — seção "Três passos": de `img/direcao-de-arte/macro-gel-textura.jpg`, `img/cream-texture.webp` e `img/direcao-de-arte/rotina-manha.jpg`.
 - `img/ritual-face-sonho.webp`, `img/skincare-editorial-sonho.webp`, `img/tipo-oleosa-sonho.webp`, `img/tipo-seca-sonho.webp`, `img/tipo-mista-sonho.webp`, `img/tipo-normal-sonho.webp` — cópias das fotos de mesmo nome com o tratamento de `_scripts/sonho.py`, sem recorte. São as que a home mostra; os originais continuam no repositório e nas outras páginas. O retrato usa o brilho difuso mais leve.
-- Italiana 400: https://fonts.google.com/specimen/Italiana. Autor e licença SIL OFL 1.1 em `fonts/Italiana-OFL.txt`; fonte: https://github.com/google/fonts/tree/main/ofl/italiana. Usada só nos títulos grandes da home.

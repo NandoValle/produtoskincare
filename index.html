@@ -14,11 +14,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#F7F2EC">
 
-<link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/premium-home.css?v=20261128-logo">
-<link rel="stylesheet" href="/lumiere-home.css?v=20261201-kit">
+<link rel="preload" href="/fonts/fraunces-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/premium-home.css?v=20261201-fontes">
+<link rel="stylesheet" href="/lumiere-home.css?v=20261201-fontes">
 <link rel="stylesheet" href="/previsao-pele.css?v=20261124">
-<link rel="stylesheet" href="/card-resultado.css?v=20261201">
+<link rel="stylesheet" href="/card-resultado.css?v=20261201-fontes">
 <script src="/premium.js" defer></script>
 <script src="/premium-home.js?v=20261109-gold" defer></script>
 <script src="/lumiere-home.js?v=20261128-enxuta" defer></script>
@@ -338,7 +338,7 @@
 <div class="lm-hero-texto">
 <p class="lm-olho">Antes de comprar</p>
 <h1 id="hero-title">Sua pele não precisa de mais produtos. <span>Precisa dos cuidados certos.</span></h1>
-<p class="lm-lead">Descubra seu tipo de pele em 1 minuto, sem cadastro, sem comprar nada.</p>
+<p class="lm-lead">Descubra seu tipo de pele em poucos minutos, sem cadastro, sem comprar nada.</p>
 <div class="lm-hero-acoes"><a class="lm-btn" data-home="topo-teste" href="/provador/">Fazer o teste gratuito <span aria-hidden="true">↗</span></a><a class="lm-hero-link" data-home="topo-selfie" href="/provador/?modo=selfie">Prefiro começar por uma selfie</a></div>
 <ul class="lm-hero-numeros"><li><a href="#tipos"><b>4</b>tipos de pele com guia</a></li><li><a href="/produtos/"><b>26</b>produtos no catálogo</a></li><li><a href="/ativos/"><b>127</b>ativos explicados</a></li></ul>
 </div>
@@ -379,7 +379,21 @@
 <li>Máscara cara, se não passa protetor todo dia.</li>
 </ul>
 <p class="lm-lead">O básico é só 3: limpar, hidratar, proteger do sol. O resto é opcional e só entra quando tem um motivo.</p>
-<div class="lm-naopreciso-acoes"><a class="lm-btn" data-home="naopreciso-teste" href="/provador/">Fazer o teste e ver o que eu já tenho <span aria-hidden="true">↗</span></a><a class="lm-hero-link" data-home="naopreciso-pagina" href="/o-que-nao-preciso-comprar/">Ler a lista completa</a></div>
+<div class="lm-naopreciso-acoes"><a class="lm-btn" data-home="naopreciso-teste" href="/provador/">Ver o que eu já tenho <span aria-hidden="true">↗</span></a><a class="lm-hero-link" data-home="naopreciso-pagina" href="/o-que-nao-preciso-comprar/">Ler a lista completa</a></div>
+</div></section>
+
+<!-- Prova social (Kit Viral, item 3 e 8). Fica escondida (hidden) até haver depoimento REAL com
+     autorização comprovada por escrito. Para publicar: troque o texto e o nome/cidade de cada <figure>,
+     apague as que sobrarem e tire o atributo hidden da <section>. Nunca inventar depoimento.
+     O contador ("[X] pessoas já descobriram o tipo de pele aqui. Sem cadastro.") só entra com número
+     real medido no GoatCounter (evento quiz_completed). -->
+<section class="lm-sec lm-prova" id="prova-social" aria-labelledby="prova-titulo" hidden><div class="lm-wrap">
+<p class="lm-olho centro">Quem já fez</p>
+<h2 class="lm-titulo" id="prova-titulo">O que as pessoas<br><span class="lm-ouro">descobriram aqui.</span></h2>
+<div class="lm-prova-lista">
+<figure class="lm-prova-item"><blockquote><p>TEXTO DO DEPOIMENTO REAL</p></blockquote><figcaption>NOME, CIDADE</figcaption></figure>
+</div>
+<p class="lm-prova-nota">Depoimentos publicados com autorização de quem escreveu.</p>
 </div></section>
 
 <section class="lm-sec lm-carta" id="carta" aria-labelledby="carta-titulo"><div class="lm-wrap">

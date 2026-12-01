@@ -1,12 +1,12 @@
 /* Card do resultado do provador (card-resultado.js) e card de exemplo da home. */
 .pcr{margin:16px 0}
-.pcr-card{position:relative;margin:0;background:#FDFBF7;color:#17120E;border:1px solid #E4DBCE;border-radius:22px;padding:26px 24px 22px;box-shadow:0 10px 30px rgba(23,18,14,.08);overflow:hidden;font-family:Manrope,'Segoe UI',Arial,sans-serif}
+.pcr-card{position:relative;margin:0;background:#FDFBF7;color:#17120E;border:1px solid #E4DBCE;border-radius:22px;padding:26px 24px 22px;box-shadow:0 10px 30px rgba(23,18,14,.08);overflow:hidden;font-family:Inter,'Segoe UI',Arial,sans-serif}
 .pcr-card::before{content:'';position:absolute;inset:0 0 auto 0;height:6px;background:#755728}
-.pcr-marca{margin:0 0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;font-weight:500;letter-spacing:.01em}
+.pcr-marca{margin:0 0 14px;font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:500;letter-spacing:.01em}
 .pcr-marca span{color:#755728}
 .pcr-exemplo{position:absolute;top:18px;right:18px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#F1E7D6;color:#5a4220;border-radius:999px;padding:4px 10px}
 .pcr-tipo{margin:0;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#3A3028}
-.pcr-tipo b{display:block;margin-top:2px;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.3rem,9vw,3rem);font-weight:500;letter-spacing:0;text-transform:none;line-height:1.05;color:#17120E}
+.pcr-tipo b{display:block;margin-top:2px;font-family:Fraunces,Georgia,serif;font-size:clamp(2.3rem,9vw,3rem);font-weight:500;letter-spacing:0;text-transform:none;line-height:1.05;color:#17120E}
 .pcr-periodos{display:flex;gap:10px;margin:16px 0 0;padding:0;list-style:none}
 .pcr-periodos li{flex:1;background:#F7F2EC;border-radius:14px;padding:10px 12px;font-size:.95rem}
 .pcr-periodos strong{display:block;font-size:1.45rem;line-height:1.1}
@@ -14,8 +14,8 @@
 .pcr-contas li{border:1px solid #E4DBCE;border-radius:14px;padding:10px 8px;text-align:center;font-size:.82rem;line-height:1.25}
 .pcr-contas strong{display:block;font-size:1.6rem;line-height:1.1;color:#755728}
 .pcr-marque{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F7F2EC;font-size:.9rem;color:#3A3028}
-.pcr-frase{margin:18px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:500;line-height:1.15}
-.pcr-num{font-family:Manrope,'Segoe UI',Arial,sans-serif;font-weight:600;font-size:.86em}
+.pcr-frase{margin:18px 0 0;font-family:Fraunces,Georgia,serif;font-size:1.55rem;font-weight:500;line-height:1.15}
+.pcr-num{font-family:Inter,'Segoe UI',Arial,sans-serif;font-weight:600;font-size:.86em}
 .pcr-url{margin:10px 0 0;font-size:.95rem;font-weight:600;color:#755728}
 .pcr-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .pcr-btn{min-height:48px;padding:8px 14px;border-radius:14px;border:1px solid #D3C7B6;background:#fff;color:#17120E;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.2}

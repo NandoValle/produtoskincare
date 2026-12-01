@@ -61,7 +61,7 @@
   }
 
   function textoWhatsApp(d) {
-    var t = "Fiz o teste gratuito e descobri meu tipo de pele em 1 minuto, sem cadastro. " +
+    var t = "Fiz o teste gratuito e descobri meu tipo de pele em poucos minutos, sem cadastro. " +
       "Minha pele é " + nomeTipo(d) + " e minha rotina tem só " + plural(d.manha, "passo", "passos") +
       " de manhã e " + d.noite + " à noite.";
     var k = d.tenho;
@@ -95,7 +95,7 @@
   // ===== imagem (1080 x 1350, retrato 4:5) =====
   var W = 1080, H = 1350, M = 88;
   var COR = { fundo: "#F7F2EC", papel: "#FDFBF7", tinta: "#17120E", suave: "#3A3028", linha: "#E4DBCE", ouro: "#755728", claro: "#F1E7D6" };
-  var TIT = "'Cormorant Garamond', Georgia, serif", CORPO = "Manrope, 'Segoe UI', Arial, sans-serif";
+  var TIT = "Fraunces, Georgia, serif", CORPO = "Inter, 'Segoe UI', Arial, sans-serif";
 
   function arred(ctx, x, y, w, h, r) {
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
@@ -158,7 +158,7 @@
   }
   function gerarImagem(d) {
     var pronto = document.fonts && document.fonts.load
-      ? Promise.all([document.fonts.load("500 150px 'Cormorant Garamond'"), document.fonts.load("400 34px Manrope"), document.fonts.load("700 72px Manrope")]).catch(function () {})
+      ? Promise.all([document.fonts.load("500 150px Fraunces"), document.fonts.load("400 34px Inter"), document.fonts.load("700 72px Inter")]).catch(function () {})
       : Promise.resolve();
     return pronto.then(function () {
       var c = desenhar(d);
