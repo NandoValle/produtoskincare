@@ -1,15 +1,15 @@
-const CACHE = "provador-premium-20261128-sonho";
+const CACHE = "provador-premium-20261201-fontes";
 const ASSETS = [
   "/premium.css",
   "/premium.js",
   "/compartilhar.js",
   "/rodape.js",
   "/regras-ativos.js",
-  "/fonts/cormorant-500.woff2",
-  "/fonts/cormorant-500-italico.woff2",
+  "/fonts/fraunces-400.woff2",
+  "/fonts/fraunces-500.woff2",
   "/img/marca/monograma.svg",
-  "/fonts/manrope-400.woff2",
-  "/fonts/manrope-600.woff2",
+  "/fonts/inter-400.woff2",
+  "/fonts/inter-600.woff2",
   "/img/ritual-face.webp",
   "/img/cream-texture.webp",
   "/img/textura-emulsao-dourada.webp",

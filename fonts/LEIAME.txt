@@ -1,12 +1,13 @@
-Cormorant Garamond (SIL Open Font License 1.1, ver Cormorant-OFL.txt).
+Fontes do site (desde 01/12/2026, Kit Viral item 9): Fraunces nos titulos e Inter no texto.
+Nunca usar Anton nem fonte ultra bold condensada no site ou no card de resultado.
 
-cormorant-500.woff2 / .ttf: peso 500 com os acentos agudo, grave e circunflexo das
-minusculas rebaixados e menos altos (contorno do acento a 66% da altura, 22 unidades
-mais baixo). O desenho original deixava o acento solto, longe da letra, em titulos grandes.
-cormorant-500-italico.woff2: italico 500 (subconjunto latin do Fontsource 5.3.0), com o
-mesmo ajuste. Nome interno das versoes ajustadas: "Cormorant Garamond PS".
-O ajuste e feito por _scripts/ajustar_acentos_fonte.py.
+Fraunces (SIL Open Font License 1.1, ver Fraunces-OFL.txt).
+fraunces-400.woff2, fraunces-500.woff2, fraunces-500-italico.woff2: subconjunto latin do
+Fontsource 5.3.0 (@fontsource/fraunces), sem alterar o desenho.
 
-Italiana (SIL Open Font License 1.1, ver Italiana-OFL.txt).
-italiana-400.woff2: regular, subconjunto latin (U+0020-00FF e pontuacao tipografica), tirado de
-github.com/google/fonts/ofl/italiana sem alterar o desenho. Usada nos titulos grandes da home e no titulo principal das paginas internas.
+Inter (SIL Open Font License 1.1, ver Inter-OFL.txt).
+inter-400/500/600/700.woff2: subconjunto latin do Fontsource 5.3.0 (@fontsource/inter), sem alterar o desenho.
+
+Cormorant Garamond e Manrope (SIL OFL 1.1, ver Cormorant-OFL.txt e Manrope-OFL.txt): os .ttf
+continuam aqui so para os scripts que desenham imagens (seo.py, pin_post.py, video_noticia*.py,
+gerar_atlas.py). O site nao carrega mais essas fontes.
