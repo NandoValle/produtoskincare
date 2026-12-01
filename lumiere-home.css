@@ -533,3 +533,20 @@ html, body { overflow-x: clip; }
 .lm-hero h1, .lm .lm-titulo { font-family: 'Italiana', var(--serif); font-weight: 400; letter-spacing: -.01em; }
 .lm-hero h1 { font-size: clamp(34px, 3.9vw, 60px); }
 @media (max-width: 480px) { .lm-hero h1 { font-size: 1.875rem; } }
+
+/* Kit Viral: card de exemplo e "o que você não precisa comprar", logo abaixo do hero. */
+.lm-exemplo-grade { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.lm-exemplo .lm-titulo { margin: 22px 0 20px; }
+.lm-exemplo .lm-lead { margin-bottom: 30px; }
+.lm-exemplo-card { max-width: 400px; width: 100%; justify-self: center; margin: 0; }
+.lm-naopreciso { text-align: center; background: var(--champagne, #F7F2EC); }
+.lm-naopreciso .lm-titulo { margin: 22px auto 26px; }
+.lm-naopreciso .lm-lead { max-width: 36rem; margin: 0 auto 30px; }
+.lm-naopreciso-lista { max-width: 34rem; margin: 0 auto 26px; padding: 0; list-style: none; text-align: left; border-top: 1px solid var(--line); }
+.lm-naopreciso-lista li { padding: 16px 4px 16px 34px; border-bottom: 1px solid var(--line); position: relative; font-size: 17px; line-height: 1.5; }
+.lm-naopreciso-lista li::before { content: "✕"; position: absolute; left: 6px; top: 16px; color: var(--gold); font-weight: 600; }
+.lm-naopreciso-acoes { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: center; }
+@media (max-width: 800px) {
+  .lm-exemplo-grade { grid-template-columns: 1fr; }
+  .lm-naopreciso-acoes { flex-direction: column; align-items: stretch; }
+}

@@ -28,6 +28,7 @@ ANTES = [
 GUIAS = [
     ("/#tipos", "Tipos de pele", ("pele",)),
     ("/rotina-de-skincare/", "Rotina", ("rotina-de-skincare", "rotinas")),
+    ("/o-que-nao-preciso-comprar/", "O que não comprar", ("o-que-nao-preciso-comprar",)),
     ("/condicoes/", "Condições", ("condicoes",)),
     ("/ingredientes/", "Ingredientes", ("ingredientes", "ativos")),
     ("/ciencia/", "Ciência", ("ciencia",)),
