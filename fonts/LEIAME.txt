@@ -6,3 +6,7 @@ mais baixo). O desenho original deixava o acento solto, longe da letra, em titul
 cormorant-500-italico.woff2: italico 500 (subconjunto latin do Fontsource 5.3.0), com o
 mesmo ajuste. Nome interno das versoes ajustadas: "Cormorant Garamond PS".
 O ajuste e feito por _scripts/ajustar_acentos_fonte.py.
+
+Italiana (SIL Open Font License 1.1, ver Italiana-OFL.txt).
+italiana-400.woff2: regular, subconjunto latin (U+0020-00FF e pontuacao tipografica), tirado de
+github.com/google/fonts/ofl/italiana sem alterar o desenho. Usada nos titulos grandes da home e no titulo principal das paginas internas.

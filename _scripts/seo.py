@@ -21,6 +21,7 @@ from pathlib import Path
 # Explicit local import also works with the documented python -I invocation.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schema_site import montar_schema, json_script
+from prontidao import descricao_curta
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -218,6 +219,10 @@ def processar(arq: Path):
     original = arq.read_text(encoding="utf-8")
     info = Leitor()
     info.feed(original)  # lê antes de tirar o bloco antigo, para manter og:title/og:description já definidos
+    # O prontidao.py roda depois e corta a meta description em 180 caracteres. O JSON-LD já sai com a
+    # descrição cortada; com a longa, a rodada seguinte do seo.py mudava a página sem ninguém mexer nela.
+    if info.meta.get("description"):
+        info.meta["description"] = descricao_curta(info.meta["description"])
     # O bloco novo volta exatamente para o lugar do antigo. O prontidao.py põe linhas no fim do <head>
     # (WebMCP, author) depois do bloco; mover o bloco para antes de </head> mudava a página a cada
     # execução, e a página "mudada" ganhava lastmod de hoje no sitemap. Só página sem bloco o recebe

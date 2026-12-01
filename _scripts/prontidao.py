@@ -91,6 +91,8 @@ TITULOS = {
     "/comparativos/cerave-gel-limpeza-ou-lrp-effaclar-gel/": "CeraVe Gel de Limpeza ou La Roche-Posay Effaclar Gel?",
     "/comparativos/isdin-fusion-water-sem-cor-ou-skin-aqua-moisture-milk/": "ISDIN Fusion Water Sem Cor ou Skin Aqua Super Moisture Milk?",
     "/comparativos/neutrogena-hydro-boost-ou-garnier-uniform-matte/": "Neutrogena Hydro Boost ou Garnier Uniform & Matte Toque Seco?",
+    "/comparativos/isdin-fusion-water-ou-isdin-fusion-water-sem-cor/": "ISDIN Fusion Water FPS 60 ou Fusion Water 5 Stars Sem Cor?",
+    "/comparativos/neutrogena-sun-fresh-fps70-ou-skin-aqua-moisture-milk/": "Neutrogena Sun Fresh FPS 70 ou Skin Aqua Super Moisture Milk?",
     "/comparativos/neutrogena-sun-fresh-fps70-ou-isdin-fusion-water-sem-cor/": "Neutrogena Sun Fresh FPS 70 ou ISDIN Fusion Water Sem Cor?",
     "/comparativos/principia-niacinamida-ou-ordinary-niacinamide/": "Principia Niacinamida NC-10 ou The Ordinary Niacinamide 10%?",
     "/comparativos/principia-rn03-ou-loreal-revitalift-noturno/": "Principia RN-0,3 Retinol ou L'Oréal Revitalift Sérum Noturno?",
@@ -265,7 +267,7 @@ def passo_nota(t, rel, lang, lastmod):
     if not tem_data and lastmod:
         partes.append(tx["data"].format(f'<time datetime="{lastmod}">{data_por_extenso(lastmod, lang)}</time>'))
     corpo = re.sub(r"<(script|template)\b.*?</\1>", "", t[t.find("<body"):], flags=re.S)
-    externos = len(re.findall(r'<a\b[^>]*\bhref="https?://(?!(?:www\.)?produtoskincare\.com\.br)', corpo))
+    externos = len(re.findall(r'<a\b[^>]*\bhref="https?://(?!(?:www\.)?produtoskincare\.com\.br|www\.pinterest\.com/pin/create)', corpo))
     citacoes = len(re.findall(r"<(?:cite|blockquote|q)[\s>]", corpo))
     if externos + citacoes < 2 and rel not in SEM_REFERENCIAS:
         partes.append(tx["refs"].format(a=REF_ANVISA, s=REF_SBD))
@@ -294,19 +296,29 @@ def passo_titulo(t, rel):
     return t[: m.start(1)] + html.escape(novo, quote=False) + t[m.end(1):]
 
 
+def descricao_curta(atual):
+    """A descrição com até 180 caracteres, cortada na última frase inteira.
+
+    O seo.py usa esta mesma função para montar o JSON-LD: ele roda antes deste script e,
+    sem ela, gravava a descrição ainda longa, que só era trocada pela curta na rodada seguinte."""
+    atual = atual.strip()
+    if len(atual) <= 180:
+        return atual
+    corte = atual[:180]
+    fim = max(corte.rfind(". "), corte.rfind("? "), corte.rfind("! "))
+    if fim >= 69:
+        return corte[: fim + 1]
+    return corte[:179].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def passo_descricao(t):
     m = re.search(r'<meta name="description" content="([^"]*)"', t)
     if not m:
         return t
     atual = html.unescape(m.group(1).strip())
-    if len(atual) <= 180:
+    novo = descricao_curta(atual)
+    if novo == atual:
         return t
-    corte = atual[:180]
-    fim = max(corte.rfind(". "), corte.rfind("? "), corte.rfind("! "))
-    if fim >= 69:
-        novo = corte[: fim + 1]
-    else:
-        novo = corte[:179].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
     return t[: m.start(1)] + html.escape(novo, quote=True) + t[m.end(1):]
 
 
