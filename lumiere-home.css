@@ -533,3 +533,10 @@ html, body { overflow-x: clip; }
 .lm-hero h1, .lm .lm-titulo { font-family: 'Italiana', var(--serif); font-weight: 400; letter-spacing: -.01em; }
 .lm-hero h1 { font-size: clamp(34px, 3.9vw, 60px); }
 @media (max-width: 480px) { .lm-hero h1 { font-size: 1.875rem; } }
+
+/* Linha de gratuidade sob o botão do topo e link para "o que não precisa comprar" */
+.lm-hero-nota { margin: 14px 0 0; font-size: 13px; letter-spacing: .06em; color: var(--ink); opacity: .78; }
+.lm-tenho-mais { margin: 18px 0 0; font-size: 14px; }
+.lm-tenho-mais a { color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--gold); }
+.lm-tenho-mais a:hover { color: var(--gold); }
+@media (max-width: 720px) { .lm-hero-nota { text-align: center; } }

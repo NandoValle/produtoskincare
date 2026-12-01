@@ -258,6 +258,16 @@ html[data-tema="claro"]{
 html[data-tema=escuro] .selo-cuidado{background:#3a2e14;color:#f3dca6;border-color:#5c4a22}
 @media print{#areaEnviar,#areaCartao{display:none}}
 #areaCartao .psc{margin:16px 0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+@media print{#areaConvite{display:none}}
+.convite{margin-top:20px;text-align:center}
+.convite-cartao{background:var(--fundo);border:1px solid var(--linha-2);border-radius:var(--raio-md);padding:26px 18px;margin:14px auto 0;max-width:420px}
+.convite-olho{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin:0}
+.convite-tipo{font-family:var(--fonte-display);font-size:2rem;line-height:1.15;margin:8px 0 12px}
+.convite-linha{margin:4px 0;font-size:.98rem}
+.convite-tese{font-family:var(--fonte-display);font-size:1.15rem;margin:14px 0 0}
+.convite-site{font-size:.82rem;color:var(--suave);margin:6px 0 0}
+.convite .botoes{justify-content:center;margin-top:16px}
+.convite-ok{min-height:1.3em;font-size:.86rem;margin:10px 0 0}
 .so-impressao{display:none}
 .link-botao{background:none;border:0;padding:0;font:inherit;color:var(--rosa);text-decoration:underline;cursor:pointer}
 @media print{
@@ -588,8 +598,19 @@ html[data-tema=escuro] .selo-cuidado{background:#3a2e14;color:#f3dca6;border-col
 
 <p class="sub so-impressao" id="rodapeImpressao"></p>
 
+<div class="card convite" id="areaConvite">
+<h3 style="margin:0">Mostre o seu resultado</h3>
+<p class="sub" style="font-size:.9rem;margin:6px 0 0">A imagem é gerada no seu aparelho e não leva nome de produto, preço nem as suas respostas. Nada é enviado ao site.</p>
+<div class="convite-cartao" id="conviteCartao" aria-live="polite"></div>
+<div class="botoes">
+<button class="btn" id="btnConviteCompartilhar" type="button">Compartilhar meu resultado</button>
+<button class="btn sec" id="btnConviteWhats" type="button">Mandar no WhatsApp</button>
+<button class="btn sec" id="btnConviteCopiar" type="button">Copiar minha rotina</button>
+<button class="btn sec" id="btnConviteImagem" type="button">Salvar como imagem</button>
+</div>
+<p class="sub convite-ok" id="conviteOk" role="status"></p>
+</div>
 <div id="areaEnviar"></div>
-<div id="areaCartao"></div>
 
 <div class="card" id="cardSalvar">
 <strong>Guarde seu resultado, sem cadastro</strong>
@@ -620,7 +641,7 @@ html[data-tema=escuro] .selo-cuidado{background:#3a2e14;color:#f3dca6;border-col
 </section>
 <!-- perguntas:fim -->
 <!-- nota-pagina:inicio -->
-<p class="ps-nota-pagina">Página atualizada em <time datetime="2026-11-27">27 de novembro de 2026</time>. Conteúdo informativo, não é diagnóstico. Regras de cosméticos no Brasil: <a href="https://www.gov.br/anvisa/pt-br/assuntos/cosmeticos" rel="noopener">Anvisa</a>. Para diagnóstico e tratamento: <a href="https://www.sbd.org.br/encontre-um-dermatologista/" rel="noopener">encontre um dermatologista pela SBD</a>.</p>
+<p class="ps-nota-pagina">Página atualizada em <time datetime="2026-12-01">1 de dezembro de 2026</time>. Conteúdo informativo, não é diagnóstico. Regras de cosméticos no Brasil: <a href="https://www.gov.br/anvisa/pt-br/assuntos/cosmeticos" rel="noopener">Anvisa</a>. Para diagnóstico e tratamento: <a href="https://www.sbd.org.br/encontre-um-dermatologista/" rel="noopener">encontre um dermatologista pela SBD</a>.</p>
 <!-- nota-pagina:fim -->
 <noscript><p class="fallback">Sem JavaScript, as ferramentas para assistentes não rodam, e nada se perde: os guias, o catálogo de produtos e as rotinas seguem abertos como HTML comum.</p></noscript></main>
 
@@ -699,7 +720,11 @@ const Analytics = {
 // Registrar ações importantes
 function track(acao, dados) {
   if (typeof Analytics !== "undefined") Analytics.registrar(acao, dados);
+  // Para o GoatCounter vai só o nome do evento: nenhuma resposta, tipo de pele ou dado da selfie.
+  const publico = { quiz_start: "provador/quiz-iniciado", quiz_complete: "provador/quiz-concluido" }[acao];
+  if (publico) contarEvento(publico);
 }
+function contarEvento(nome) { try { if (window.PSAnalytics) window.PSAnalytics.evento(nome); } catch (e) {} }
 
 // Inicializar analytics
 Analytics.init();
@@ -1554,6 +1579,7 @@ function calcularEMostrar(opcoes = {}) {
   $("notasExtras").innerHTML = extrasHTML + custoRotinaHTML(perfil);
   ULTIMO_PERFIL = perfil;
   ULTIMO_RESULTADO = resultado;
+  try { atualizarConvite(); } catch (e) {}
 
   // Salvar no acompanhamento (não quando o resultado só foi reaberto por link)
   if (salvar) {
@@ -1825,29 +1851,115 @@ if (window.PSEnviar && $("areaEnviar")) {
   });
 }
 
-// Cartão em imagem (1080x1920) com o tipo de pele e os passos da rotina, para Stories e WhatsApp.
-// Não leva nome de produto nem foto: só o que a pessoa escolheria mostrar.
-if (window.PSCartao && $("areaCartao")) {
-  PSCartao.montar($("areaCartao"), () => {
-    const r = ULTIMO_RESULTADO, perfil = ULTIMO_PERFIL;
-    if (!r || !perfil) return null;
-    const NOME_PASSO = { limpeza:"limpeza", tratamento:"tratamento", hidratacao:"hidratação", protetor:"protetor solar" };
-    const passos = per => passosDaRotina(per).map(p => NOME_PASSO[p] || p).join(", ");
-    const linhas = [];
-    if (perfil.preocupacoes.length) linhas.push("Foco: " + perfil.preocupacoes.map(c => NOMES_CONC[c] || c).join(", ").toLowerCase());
-    linhas.push("Manhã: " + passos("manha"), "Noite: " + passos("noite"));
-    return {
-      rotulo: "Meu resultado no provador",
-      titulo: "Minha pele é " + r.tipo + (r.sensivel ? " e sensível" : ""),
-      linhas,
-      caminho: "/provador",
-      rodape: "Estimativa cosmética, não é diagnóstico. Faça o seu teste: é grátis e sem cadastro.",
-      arquivo: "meu-tipo-de-pele"
-    };
-  }, { evento: "provador/cartao" });
-  const b = $("areaCartao").querySelector(".psc-btn"), n = $("areaCartao").querySelector(".psc-nota");
-  if (b) b.className = "btn sec psc-btn";
-  if (n) n.className = "sub psc-nota";
+// Cartão do resultado: o que aparece na tela e a imagem (1080x1920) para Stories e WhatsApp.
+// Não leva nome de produto, preço nem foto. Os números de "já tenho / falta / pode esperar"
+// só aparecem depois que a pessoa responde o que tem em casa: sem resposta, não há número a mostrar.
+const NOME_PASSO_CARTAO = { limpeza:"limpeza", tratamento:"tratamento", hidratacao:"hidratação", protetor:"protetor solar" };
+function resumoDoCartao() {
+  const r = ULTIMO_RESULTADO, perfil = ULTIMO_PERFIL;
+  if (!r || !perfil) return null;
+  const manha = passosDaRotina("manha"), noite = passosDaRotina("noite");
+  const d = { tipo: r.tipo + (r.sensivel ? " e sensível" : ""), manha, noite, contagem: null };
+  if (ESTADO.tenho) {
+    const c = { tenho: 0, completar: 0, esperar: 0 };
+    Object.keys(PASSOS_TENHO).filter(k => manha.includes(k) || noite.includes(k)).forEach(k => {
+      const st = statusDoPasso(k, perfil);
+      if (st === "tenho") c.tenho++; else if (st === "esperar") c.esperar++; else c.completar++;
+    });
+    // igual ao bloco "Pode esperar" da tela: na rotina essencial, o tratamento fica para depois
+    if (ESTADO.rotina === 3 && !ESTADO.isotretinoina) c.esperar++;
+    d.contagem = c;
+  }
+  return d;
+}
+const nPassos = n => `${n} ${n === 1 ? "passo" : "passos"}`;
+function linhaDaContagem(c) { return `Já tenho: ${c.tenho} · Falta: ${c.completar} · Pode esperar: ${c.esperar}`; }
+function atualizarConvite() {
+  const d = resumoDoCartao(), alvo = $("conviteCartao");
+  if (!alvo) return;
+  if (!d) { alvo.innerHTML = ""; return; }
+  alvo.innerHTML = `<p class="convite-olho">Meu resultado no provador</p>
+    <p class="convite-tipo">Minha pele é ${escHTML(d.tipo)}</p>
+    <p class="convite-linha">Manhã: ${nPassos(d.manha.length)} · Noite: ${nPassos(d.noite.length)}</p>
+    ${d.contagem ? `<p class="convite-linha"><strong>${linhaDaContagem(d.contagem)}</strong></p>` : `<p class="convite-linha sub">Marque acima o que você já tem em casa para o cartão mostrar o que falta.</p>`}
+    <p class="convite-tese">Não preciso comprar dez produtos.</p>
+    <p class="convite-site">produtoskincare.com.br/provador</p>`;
+}
+function dadosDaImagem() {
+  const d = resumoDoCartao();
+  if (!d) return null;
+  const perfil = ULTIMO_PERFIL, nomes = l => l.map(p => NOME_PASSO_CARTAO[p] || p).join(", ");
+  const linhas = [];
+  if (perfil.preocupacoes.length) linhas.push("Foco: " + perfil.preocupacoes.map(c => NOMES_CONC[c] || c).join(", ").toLowerCase());
+  linhas.push("Manhã: " + nomes(d.manha), "Noite: " + nomes(d.noite));
+  if (d.contagem) linhas.push(linhaDaContagem(d.contagem));
+  linhas.push("Não preciso comprar dez produtos.");
+  return {
+    rotulo: "Meu resultado no provador",
+    titulo: "Minha pele é " + d.tipo,
+    linhas,
+    caminho: "/provador",
+    rodape: "Estimativa cosmética, não é diagnóstico. Faça o seu teste: é grátis e sem cadastro.",
+    arquivo: "meu-tipo-de-pele"
+  };
+}
+// Convite curto, para mandar a outra pessoa. Não leva produto, preço nem link com as respostas.
+function textoDoConvite() {
+  const d = resumoDoCartao();
+  if (!d) return "";
+  let t = `Fiz o teste de tipo de pele do Produto Skincare, grátis e sem cadastro.\n\n` +
+    `Deu pele ${d.tipo}: ${nPassos(d.manha.length)} de manhã e ${nPassos(d.noite.length)} à noite.`;
+  if (d.contagem) {
+    const c = d.contagem;
+    t += !c.completar ? ` E eu já tenho em casa tudo o que preciso.`
+      : ` Já tenho ${c.tenho} em casa e ${c.completar === 1 ? "só falta 1" : "faltam " + c.completar}.`;
+  }
+  return t + `\n\nFaz o seu: ${location.origin}/provador/`;
+}
+function avisoConvite(msg) { const o = $("conviteOk"); if (o) o.textContent = msg; }
+function baixarImagem(blob, nome) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  avisoConvite("Imagem baixada. Abra o Instagram ou o WhatsApp e escolha a foto da galeria.");
+}
+async function imagemDoCartao() {
+  const dados = dadosDaImagem();
+  if (!dados || !window.PSCartao) return null;
+  const blob = await PSCartao.gerar(dados);
+  return blob ? { blob, nome: dados.arquivo + ".png", titulo: dados.titulo } : null;
+}
+if ($("areaConvite")) {
+  $("btnConviteCompartilhar").onclick = async () => {
+    contarEvento("provador/compartilhar");
+    const texto = textoDoConvite();
+    let img = null;
+    try { img = await imagemDoCartao(); } catch (e) {}
+    const arquivo = img && typeof File === "function" ? new File([img.blob], img.nome, { type: "image/png" }) : null;
+    if (arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      try { await navigator.share({ files: [arquivo], title: img.titulo, text: texto }); } catch (e) {}
+      return;
+    }
+    if (navigator.share) { try { await navigator.share({ title: "Meu resultado no provador", text: texto }); } catch (e) {} return; }
+    if (img) baixarImagem(img.blob, img.nome); else avisoConvite("Não deu para gerar a imagem neste navegador.");
+  };
+  $("btnConviteWhats").onclick = () => {
+    contarEvento("provador/whatsapp-convite");
+    window.open("https://wa.me/?text=" + encodeURIComponent(textoDoConvite()), "_blank", "noopener");
+  };
+  $("btnConviteCopiar").onclick = () => {
+    contarEvento("provador/copiar-rotina");
+    if (!navigator.clipboard) { avisoConvite("Não deu para copiar automaticamente."); return; }
+    navigator.clipboard.writeText(textoDoResultado()).then(
+      () => avisoConvite("Rotina copiada. Cole onde quiser."),
+      () => avisoConvite("Não deu para copiar automaticamente."));
+  };
+  $("btnConviteImagem").onclick = async () => {
+    contarEvento("provador/salvar-imagem");
+    let img = null;
+    try { img = await imagemDoCartao(); } catch (e) {}
+    if (img) baixarImagem(img.blob, img.nome); else avisoConvite("Não deu para gerar a imagem neste navegador.");
+  };
 }
 
 async function mostrarHistorico() {
