@@ -14,7 +14,8 @@ a sequência que melhor bate com o tamanho de cada frase. Não precisa de transc
 
 Saída, em blog/<slug>/: video.mp4 (H.264 + AAC, faststart), poster.jpg e legendas.vtt (uma frase por legenda).
 Com --nome e --descricao, também põe o vídeo na página (como no post do Ozempic): o CSS .video-wrap, o JSON-LD
-VideoObject e a seção "Assista: a notícia em 1 minuto" logo depois do card de resumo, com a narração em texto.
+VideoObject e a seção "Assista: a notícia em 1 minuto" logo depois do card de resumo, com o aviso de voz
+gerada por IA abaixo do player e a narração em texto.
 Sem card de resumo (guias), a seção entra antes do primeiro <h2> do texto. --chamada troca "a notícia em 1
 minuto" no alto do vídeo e no título da seção (ex.: "o guia em 1 minuto").
 Rodar de novo atualiza esses três blocos em vez de duplicar.
@@ -197,6 +198,11 @@ CSS_VIDEO = (".video-wrap{margin:28px 0}.video-wrap h2{margin-top:0}.video-wrap 
              ".video-wrap summary{cursor:pointer;color:var(--rosa);font-weight:600}.video-wrap details p{margin:.6em 0}")
 
 
+# A narração é do ElevenLabs: o aviso fica logo abaixo do player.
+AVISO_IA = ('<p class="video-aviso" style="font-size:.85rem;text-align:center;color:var(--suave);margin:.6em 0 0">'
+            'Narração com voz gerada por inteligência artificial.</p>')
+
+
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
 
@@ -242,6 +248,7 @@ def atualizar_pagina(slug, nome, descricao, segundos, chamada="a notícia em 1 m
              '<track kind="captions" src="legendas.vtt" srclang="pt-BR" label="Português" default>\n'
              'Seu navegador não reproduz vídeo. Leia a narração abaixo.\n'
              '</video>\n'
+             f'{AVISO_IA}\n'
              f'<details><summary>Ler a narração</summary>{narracao}</details>\n'
              '</section>')
     secao_antiga = re.compile(r'<section class="video-wrap".*?</section>', re.S)
