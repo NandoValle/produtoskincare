@@ -267,7 +267,7 @@ def passo_nota(t, rel, lang, lastmod):
     if not tem_data and lastmod:
         partes.append(tx["data"].format(f'<time datetime="{lastmod}">{data_por_extenso(lastmod, lang)}</time>'))
     corpo = re.sub(r"<(script|template)\b.*?</\1>", "", t[t.find("<body"):], flags=re.S)
-    externos = len(re.findall(r'<a\b[^>]*\bhref="https?://(?!(?:www\.)?produtoskincare\.com\.br)', corpo))
+    externos = len(re.findall(r'<a\b[^>]*\bhref="https?://(?!(?:www\.)?produtoskincare\.com\.br|www\.pinterest\.com/pin/create)', corpo))
     citacoes = len(re.findall(r"<(?:cite|blockquote|q)[\s>]", corpo))
     if externos + citacoes < 2 and rel not in SEM_REFERENCIAS:
         partes.append(tx["refs"].format(a=REF_ANVISA, s=REF_SBD))
