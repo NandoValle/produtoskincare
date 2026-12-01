@@ -15,11 +15,13 @@
 <meta name="theme-color" content="#F7F2EC">
 
 <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/premium-home.css?v=20261127-lumiere">
-<link rel="stylesheet" href="/lumiere-home.css?v=20261127-lumiere">
+<link rel="stylesheet" href="/premium-home.css?v=20261128-logo">
+<link rel="stylesheet" href="/lumiere-home.css?v=20261128-enxuta">
+<link rel="stylesheet" href="/previsao-pele.css?v=20261124">
 <script src="/premium.js" defer></script>
 <script src="/premium-home.js?v=20261109-gold" defer></script>
-<script src="/lumiere-home.js?v=20261116-carta" defer></script>
+<script src="/lumiere-home.js?v=20261128-enxuta" defer></script>
+<script src="/sons.js" defer></script>
 <!-- WebMCP Origin Trial do Chrome: token só desta origem (https://produtoskincare.com.br), expira em 2027-03-30. Não copiar para outro domínio. Renovar em developer.chrome.com/origintrials. -->
 <meta http-equiv="origin-trial" content="Ak5qPkgtd5sgtYyIu8439YjT31z1JWYXL4bl6/06vNOtAebLOKPIHW8gfengjrpbs3eaX69wvQ5kN6d+SoRDiAIAAABWeyJvcmlnaW4iOiJodHRwczovL3Byb2R1dG9za2luY2FyZS5jb20uYnI6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwNjM2NDgwMH0=">
 <!-- Polyfill de document.modelContext: só age em navegador sem WebMCP nativo (ver o arquivo). -->
@@ -41,7 +43,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sua pele não precisa de mais produtos. Precisa dos cuidados certos.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://produtoskincare.com.br/#org", "name": "Produto Skincare", "url": "https://produtoskincare.com.br/"}, {"@type": "WebSite", "@id": "https://produtoskincare.com.br/#site", "url": "https://produtoskincare.com.br/", "name": "Produto Skincare", "publisher": {"@id": "https://produtoskincare.com.br/#org"}}, {"@type": "WebPage", "@id": "https://produtoskincare.com.br/#pagina", "url": "https://produtoskincare.com.br/", "name": "Sua pele não precisa de mais produtos. Precisa dos cuidados certos.", "isPartOf": {"@id": "https://produtoskincare.com.br/#site"}, "publisher": {"@id": "https://produtoskincare.com.br/#org"}, "inLanguage": "pt-BR", "description": "Descubra seu tipo de pele e receba uma rotina de skincare personalizada com produtos reais. Quiz gratuito, guias por tipo e curadoria de produtos.", "dateModified": "2026-11-16", "author": {"@id": "https://produtoskincare.com.br/#equipe"}}, {"@type": "Organization", "@id": "https://produtoskincare.com.br/#equipe", "name": "Equipe Produto Skincare", "url": "https://produtoskincare.com.br/sobre/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://produtoskincare.com.br/#org", "name": "Produto Skincare", "url": "https://produtoskincare.com.br/"}, {"@type": "WebSite", "@id": "https://produtoskincare.com.br/#site", "url": "https://produtoskincare.com.br/", "name": "Produto Skincare", "publisher": {"@id": "https://produtoskincare.com.br/#org"}}, {"@type": "WebPage", "@id": "https://produtoskincare.com.br/#pagina", "url": "https://produtoskincare.com.br/", "name": "Sua pele não precisa de mais produtos. Precisa dos cuidados certos.", "isPartOf": {"@id": "https://produtoskincare.com.br/#site"}, "publisher": {"@id": "https://produtoskincare.com.br/#org"}, "inLanguage": "pt-BR", "description": "Descubra seu tipo de pele e receba uma rotina de skincare personalizada com produtos reais. Quiz gratuito, guias por tipo e curadoria de produtos.", "dateModified": "2026-11-24", "author": {"@id": "https://produtoskincare.com.br/#equipe"}}, {"@type": "Organization", "@id": "https://produtoskincare.com.br/#equipe", "name": "Equipe Produto Skincare", "url": "https://produtoskincare.com.br/sobre/"}]}</script>
 <script src="/analytics.js" defer></script>
 <script src="/canais.js" defer></script>
 <!-- seo:fim -->
@@ -336,13 +338,13 @@
 <p class="lm-olho">Antes de comprar</p>
 <h1 id="hero-title">Sua pele não precisa de mais produtos. <span>Precisa dos cuidados certos.</span></h1>
 <p class="lm-lead">Conte o que você já tem em casa. O provador monta a sua rotina de manhã e de noite com isso e só mostra oferta onde falta alguma coisa.</p>
-<div class="lm-hero-acoes"><a class="lm-btn" href="/provador/">Montar minha rotina <span aria-hidden="true">↗</span></a><a class="lm-hero-link" href="/provador/?modo=selfie">Prefiro começar por uma selfie</a></div>
+<div class="lm-hero-acoes"><a class="lm-btn" data-home="topo-rotina" href="/provador/">Montar minha rotina <span aria-hidden="true">↗</span></a><a class="lm-hero-link" data-home="topo-selfie" href="/provador/?modo=selfie">Prefiro começar por uma selfie</a></div>
 <ul class="lm-hero-numeros"><li><a href="#tipos"><b>4</b>tipos de pele com guia</a></li><li><a href="/produtos/"><b>26</b>produtos no catálogo</a></li><li><a href="/ativos/"><b>127</b>ativos explicados</a></li></ul>
 </div>
 <figure class="lm-halo">
 <span class="lm-halo-fundo" aria-hidden="true"></span>
 <svg class="lm-anel" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><path id="lm-anel-caminho" d="M100,100 m-91,0 a91,91 0 1,1 182,0 a91,91 0 1,1 -182,0"/></defs><text><textPath href="#lm-anel-caminho" startOffset="0" textLength="566" lengthAdjust="spacing">· Use o que você já tem · Compre só o que falta · Manhã e noite </textPath></text></svg>
-<span class="lm-halo-foto"><img src="/img/ritual-face.webp" alt="Mulher sorrindo enquanto aplica sérum no rosto durante seu ritual de cuidado" width="1000" height="1333" fetchpriority="high"></span>
+<span class="lm-halo-foto"><img src="/img/ritual-face-sonho.webp" alt="Mulher sorrindo enquanto aplica sérum no rosto durante seu ritual de cuidado" width="1000" height="1333" fetchpriority="high"></span>
 <span class="lm-orb"><span><b>Grátis</b><small>sem cadastro</small></span></span>
 <span class="lm-selo"><b aria-hidden="true">✦</b> A foto não sai do seu aparelho</span>
 </figure>
@@ -355,6 +357,7 @@
 <li><strong>Preço datado</strong><span>Conferido nas lojas</span></li>
 <li><strong>Estimativa cosmética</strong><span>Não é diagnóstico médico</span></li>
 </ul></div>
+<div class="lm-hoje-faixa" id="hoje-faixa" data-padrao="Como está o tempo aí? Veja o que a sua pele pode pedir hoje."><div class="lm-wrap"><a href="#hoje"><b>Hoje</b><span data-faixa-texto>Como está o tempo aí? Veja o que a sua pele pode pedir hoje.</span><span aria-hidden="true">↓</span></a></div></div>
 
 <section class="lm-sec lm-carta" id="carta" aria-labelledby="carta-titulo"><div class="lm-wrap">
 <article class="lm-carta-folha">
@@ -431,6 +434,21 @@
 </div>
 </div></section>
 
+<section class="lm-sec lm-trio" id="tres-passos" aria-labelledby="trio-titulo"><div class="lm-wrap">
+<div class="lm-cabeca"><div><p class="lm-olho lm-revela">A versão curta</p><h2 class="lm-titulo lm-revela" data-d="1" id="trio-titulo">Três passos.<br><span class="lm-ouro">Todo dia.</span></h2></div>
+<p class="lm-lead lm-revela" data-d="2">Sérum, ácido, máscara: todo o resto é opcional e só entra quando existe um motivo.</p></div>
+<div class="lm-cartoes lm-trio-cartoes">
+<a class="lm-cartao lm-revela" data-home="passo-limpar" data-d="0" href="/rotina-de-skincare/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Passo 1</span><img src="/img/passo-limpar.webp?v=sonho" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Limpar</h3><p>O começo da rotina essencial.</p><div class="lm-cartao-pe ps-card-link">Ver a rotina <span aria-hidden="true">→</span></div></div></a>
+<a class="lm-cartao lm-revela" data-home="passo-hidratar" data-d="1" href="/rotina-de-skincare/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Passo 2</span><img src="/img/passo-hidratar.webp?v=sonho" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Hidratar</h3><p>A hidratação adequada pode reduzir a aspereza e a sensação de repuxar depois do banho.</p><div class="lm-cartao-pe ps-card-link">Ver a rotina <span aria-hidden="true">→</span></div></div></a>
+<a class="lm-cartao lm-revela" data-home="passo-proteger" data-d="2" href="/ingredientes/protetor-solar/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Passo 3</span><img src="/img/passo-proteger.webp?v=sonho" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Proteger do sol</h3><p>Não dá para voltar e passar o protetor de ontem. Dá para passar o de hoje.</p><div class="lm-cartao-pe ps-card-link">Ver protetor solar <span aria-hidden="true">→</span></div></div></a>
+</div>
+<div class="lm-trio-prova lm-revela">
+<p class="lm-trio-numero" aria-hidden="true">24%</p>
+<div><p class="lm-trio-frase"><strong>24% menos envelhecimento da pele</strong> no grupo que passou protetor solar todos os dias, em um ensaio com 903 adultos acompanhados por quatro anos e meio.</p>
+<p class="lm-trio-nota">Hughes e colegas, <cite>Annals of Internal Medicine</cite>, 2013 (<a href="https://pubmed.ncbi.nlm.nih.gov/23732711/" target="_blank" rel="noopener external">PubMed 23732711</a>). Os autores apontam limites: parte dos dados de resultado ficou faltando.</p></div>
+</div>
+</div></section>
+
 <section class="lm-sec lm-tenho" id="use-o-que-tem" aria-labelledby="tenho-titulo"><div class="lm-wrap">
 <p class="lm-olho centro lm-revela">Use o que você já tem</p>
 <h2 class="lm-titulo lm-revela" data-d="1" id="tenho-titulo">Primeiro o que está<br><span class="lm-ouro">no seu banheiro.</span></h2>
@@ -447,10 +465,10 @@
 <div class="lm-cabeca"><div><p class="lm-olho lm-revela">Tipos de pele</p><h2 class="lm-titulo lm-revela" data-d="1" id="tipos-titulo">Cada pele tem<br><span class="lm-ouro">seu ritmo.</span></h2></div>
 <p class="lm-lead lm-revela" data-d="2">Escolha um tipo para conhecer os sinais, os ingredientes e os cuidados do dia a dia.</p></div>
 <div class="lm-cartoes">
-<a class="lm-cartao lm-revela" data-d="0" href="/pele/oleosa/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Controle e leveza</span><img src="/img/tipo-oleosa.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Oleosa</h3><p>Brilho frequente e poros mais aparentes.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
-<a class="lm-cartao lm-revela" data-d="1" href="/pele/seca/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Conforto e hidratação</span><img src="/img/tipo-seca.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Seca</h3><p>Sensação de repuxamento e ressecamento.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
-<a class="lm-cartao lm-revela" data-d="2" href="/pele/mista/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Equilíbrio por região</span><img src="/img/tipo-mista.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Mista</h3><p>Oleosidade na zona T e áreas mais secas.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
-<a class="lm-cartao lm-revela" data-d="3" href="/pele/normal/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Manutenção e proteção</span><img src="/img/tipo-normal.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Normal</h3><p>Uma pele equilibrada também merece atenção.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
+<a class="lm-cartao lm-revela" data-d="0" href="/pele/oleosa/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Controle e leveza</span><img src="/img/tipo-oleosa-sonho.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Oleosa</h3><p>Brilho frequente e poros mais aparentes.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
+<a class="lm-cartao lm-revela" data-d="1" href="/pele/seca/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Conforto e hidratação</span><img src="/img/tipo-seca-sonho.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Seca</h3><p>Sensação de repuxamento e ressecamento.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
+<a class="lm-cartao lm-revela" data-d="2" href="/pele/mista/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Equilíbrio por região</span><img src="/img/tipo-mista-sonho.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Mista</h3><p>Oleosidade na zona T e áreas mais secas.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
+<a class="lm-cartao lm-revela" data-d="3" href="/pele/normal/"><div class="lm-cartao-foto"><span class="lm-etiqueta">Manutenção e proteção</span><img src="/img/tipo-normal-sonho.webp" alt="" width="1152" height="864" loading="lazy" decoding="async"></div><div class="lm-cartao-corpo"><h3>Normal</h3><p>Uma pele equilibrada também merece atenção.</p><div class="lm-cartao-pe ps-card-link">Ver cuidados <span aria-hidden="true">→</span></div></div></a>
 </div>
 </div></section>
 
@@ -487,6 +505,14 @@
 <li class="lm-passo lm-revela" data-d="2"><span class="lm-passo-num" aria-hidden="true">03</span><div><h3>Encontre seu ritual</h3><p>Explore sugestões de cuidados e produtos para manhã e noite.</p></div></li>
 </ol>
 </div></section>
+
+<section class="lm-sec lm-hoje" id="hoje" aria-labelledby="hoje-titulo"><div class="lm-wrap">
+<div class="lm-cabeca"><div><p class="lm-olho">Hoje</p><h2 class="lm-titulo" id="hoje-titulo">O que a sua pele<br><span class="lm-ouro">pode pedir hoje.</span></h2></div>
+<p class="lm-lead">O índice UV e a umidade do ar mudam de um dia para o outro, e a rotina pode acompanhar. Diga como está o dia e veja os passos ajustados, primeiro com o que você já tem.</p></div>
+<div data-previsao-pele data-faixa="hoje-faixa"></div>
+<noscript><p class="lm-lead">Sem JavaScript, a leitura do dia não roda. A escala do UV e as dicas para ar seco e úmido estão na página de <a href="/ferramentas/clima/">índice UV e clima</a>.</p></noscript>
+</div></section>
+<script src="/previsao-pele.js?v=20261124" defer></script>
 
 <style>
 .ps-evo-bloco{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;background:var(--champagne);padding:66px;margin:60px 0}
@@ -537,7 +563,7 @@ window.addEventListener("DOMContentLoaded", function () {
 </script>
 
 <section class="lm-sec lm-junta" aria-labelledby="junta-titulo"><div class="lm-wrap lm-junta-grade">
-<div class="lm-junta-foto lm-revela"><img src="/img/skincare-editorial.webp" alt="Frasco de sérum e conta-gotas durante um ritual de skincare" width="960" height="1280" loading="lazy" decoding="async"></div>
+<div class="lm-junta-foto lm-revela"><img src="/img/skincare-editorial-sonho.webp" alt="Frasco de sérum e conta-gotas durante um ritual de skincare" width="960" height="1280" loading="lazy" decoding="async"></div>
 <div>
 <p class="lm-olho lm-revela">Por que este site</p>
 <h2 class="lm-titulo lm-revela" data-d="1" id="junta-titulo">Um site que junta o que normalmente <span class="lm-ouro">está separado.</span></h2>
@@ -626,7 +652,7 @@ window.addEventListener("DOMContentLoaded", function () {
 </div></section>
 
 <div class="lm-nota"><div class="lm-wrap">
-<aside class="ps-note"><p class="ps-byline">Por <a href="/sobre/" rel="author">Equipe Produto Skincare</a> · Atualizado em <time datetime="2026-11-16">16 de novembro de 2026</time></p><strong>Não é diagnóstico médico.</strong> O provador é uma estimativa cosmética para escolher produtos de skincare. Se tem acne intensa, lesões, dor ou irritação persistente, procure um dermatologista (<a href="https://www.sbd.org.br/encontre-um-dermatologista/" target="_blank" rel="noopener">busca da Sociedade Brasileira de Dermatologia</a>). Contém links de afiliado: se você comprar por eles, posso receber comissão, sem custo extra.</aside>
+<aside class="ps-note"><p class="ps-byline">Por <a href="/sobre/" rel="author">Equipe Produto Skincare</a> · Atualizado em <time datetime="2026-11-24">24 de novembro de 2026</time></p><strong>Não é diagnóstico médico.</strong> O provador é uma estimativa cosmética para escolher produtos de skincare. Se tem acne intensa, lesões, dor ou irritação persistente, procure um dermatologista (<a href="https://www.sbd.org.br/encontre-um-dermatologista/" target="_blank" rel="noopener">busca da Sociedade Brasileira de Dermatologia</a>). Contém links de afiliado: se você comprar por eles, posso receber comissão, sem custo extra.</aside>
 </div></div>
 </main>
 <footer class="ps-rodape">

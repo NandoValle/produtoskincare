@@ -336,3 +336,6 @@ summary::-webkit-details-marker { display: none; }
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-500-italico.woff2') format('woff2'); }
 .ps-monogram { width: 42px; height: 42px; border: 0; border-radius: 0; background: url('/img/marca/monograma.svg') center / contain no-repeat; color: transparent; font-size: 0; letter-spacing: 0; }
 @media (max-width: 700px) { .ps-monogram { width: 36px; height: 36px; } }
+
+/* Logo, opção A: em telas largas o monograma e o nome ficam um pouco maiores. */
+@media (min-width: 1240px) { .ps-monogram { width: 42px; height: 42px; } .ps-brand { font-size: 1.3125rem; gap: 13px; } }

@@ -31,6 +31,13 @@ No third-party image request is made by visitors. Illustrative only: no testimon
 - Frames: text slides drawn by `_scripts/video_noticia.py` in the site's colors (slide texts in `_roteiros/<slug>.quadros.json`); no photos, logos or people.
 - Stored locally; no third-party video request is made by visitors.
 
+## 1-minute videos in the other posts and guides — added 2026-11-09 to 2026-11-25
+
+- Files: `blog/<slug>/video.mp4` (1080×1920, H.264 + AAC), `poster.jpg` and `legendas.vtt` in the 20 other posts with an "Assista" section: `esteroides-nao-declarados-cremes-jama`, `unilever-foco-beleza-economia-1-bilhao`, `pele-tem-sexo-estudo-nature`, `ozempic-face-gigantes-da-beleza` and 16 guides (`como-saber-tipo-de-pele`, `experimento-coletivo-01`, the three `mito-x-regra-*` episodes, `ordem-dos-produtos-skincare`, `protetor-solar-com-cor`, `protetor-solar-importancia`, `protetor-solar-pele-oleosa`, `retinol-como-comecar`, `rotina-de-skincare-barata`, `rotina-de-skincare-para-iniciantes`, `skincare-masculino`, `skincare-para-adolescentes`, `skincare-pele-negra`, `vitamina-c-skincare`).
+- Narration: AI-generated voice (ElevenLabs, voice "Bianca - Smooth and Sophisticated", model `eleven_v4`), reading the scripts in `_roteiros/<slug>.txt`. Each of these pages says, right below the player, that the narration voice is AI-generated.
+- Frames: text cards in the site's colors, one sentence of the script at a time (the look `_scripts/video_noticia_frases.py` draws); no photos, logos or people.
+- Stored locally; no third-party video request is made by visitors.
+
 ## News covers — generated 2026-11-09
 
 - Files: `img/blog/<slug>-3840.webp`, `-1600.webp`, `-800.webp` and `-og.jpg` (1200×675, social share preview, now the page's `og:image`).
@@ -56,3 +63,17 @@ No third-party image request is made by visitors. Illustrative only: no testimon
 - Illustrative only: they do not depict any specific product sold or linked on the site, and imply no endorsement or result.
 
 - Stored locally; no third-party image request is made by visitors.
+
+## Top-of-post cover animations — added 2026-11-28
+
+- Files: `blog/<slug>/capa.mp4` (1280×720, H.264, no audio, 10 s loop) for `anvisa-cosmetovigilancia-notificacoes-130-2026`, `revisao-antioxidantes-topicos-fotoenvelhecimento-2026` and `skincare-brasileiro-biodiversidade-identidade-2026`.
+- Origin: a slow zoom in and back out of each article's own cover photo (`img/blog/<slug>-3840.webp`, listed above), rendered frame by frame with sub-pixel cropping; no new image content was generated. The cover photo stays as the video's poster.
+- Stored locally; no third-party video request is made by visitors.
+
+## Recortes de apoio da home (28/11/2026)
+
+Feitos por `_scripts/sonho.py` a partir de fotos que já estavam no repositório, todos com o mesmo tratamento "sonhador" (brilho difuso, pretos levantados, um pouco menos de saturação, leve tom quente). Nenhuma imagem de terceiros.
+
+- `img/passo-limpar.webp`, `img/passo-hidratar.webp`, `img/passo-proteger.webp` (1152×864) — seção "Três passos": de `img/direcao-de-arte/macro-gel-textura.jpg`, `img/cream-texture.webp` e `img/direcao-de-arte/rotina-manha.jpg`.
+- `img/ritual-face-sonho.webp`, `img/skincare-editorial-sonho.webp`, `img/tipo-oleosa-sonho.webp`, `img/tipo-seca-sonho.webp`, `img/tipo-mista-sonho.webp`, `img/tipo-normal-sonho.webp` — cópias das fotos de mesmo nome com o tratamento de `_scripts/sonho.py`, sem recorte. São as que a home mostra; os originais continuam no repositório e nas outras páginas. O retrato usa o brilho difuso mais leve.
+- Italiana 400: https://fonts.google.com/specimen/Italiana. Autor e licença SIL OFL 1.1 em `fonts/Italiana-OFL.txt`; fonte: https://github.com/google/fonts/tree/main/ofl/italiana. Usada só nos títulos grandes da home.

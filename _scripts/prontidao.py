@@ -91,6 +91,8 @@ TITULOS = {
     "/comparativos/cerave-gel-limpeza-ou-lrp-effaclar-gel/": "CeraVe Gel de Limpeza ou La Roche-Posay Effaclar Gel?",
     "/comparativos/isdin-fusion-water-sem-cor-ou-skin-aqua-moisture-milk/": "ISDIN Fusion Water Sem Cor ou Skin Aqua Super Moisture Milk?",
     "/comparativos/neutrogena-hydro-boost-ou-garnier-uniform-matte/": "Neutrogena Hydro Boost ou Garnier Uniform & Matte Toque Seco?",
+    "/comparativos/isdin-fusion-water-ou-isdin-fusion-water-sem-cor/": "ISDIN Fusion Water FPS 60 ou Fusion Water 5 Stars Sem Cor?",
+    "/comparativos/neutrogena-sun-fresh-fps70-ou-skin-aqua-moisture-milk/": "Neutrogena Sun Fresh FPS 70 ou Skin Aqua Super Moisture Milk?",
     "/comparativos/neutrogena-sun-fresh-fps70-ou-isdin-fusion-water-sem-cor/": "Neutrogena Sun Fresh FPS 70 ou ISDIN Fusion Water Sem Cor?",
     "/comparativos/principia-niacinamida-ou-ordinary-niacinamide/": "Principia Niacinamida NC-10 ou The Ordinary Niacinamide 10%?",
     "/comparativos/principia-rn03-ou-loreal-revitalift-noturno/": "Principia RN-0,3 Retinol ou L'Oréal Revitalift Sérum Noturno?",
