@@ -1,0 +1,34 @@
+# schema-check.yml — o JSON-LD do site nunca pode divergir do que a página mostra.
+#
+# Em cada push/PR: roda a auditoria de schema do próprio repo contra o vocabulário
+# oficial do Schema.org e exige zero erro. É a mesma checagem que antes só rodava
+# na mão — por isso 18 erros ficaram no ar por dias sem ninguém notar.
+#
+# Entre as regras: todo post do blog precisa de datePublished, que nasce da linha
+# visível "Publicado em ..." na página. Post sem data de publicação quebra aqui.
+
+name: schema-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  schema:
+    name: JSON-LD x conteúdo visível
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar o vocabulário do Schema.org
+        run: curl -sSfL -o /tmp/schemaorg.jsonld https://schema.org/version/latest/schemaorg-current-https.jsonld
+      - name: Auditar o JSON-LD
+        run: python _scripts/validar_schema.py --root . --vocab /tmp/schemaorg.jsonld --output /tmp/schema.json
+      - name: Listar os erros
+        if: failure()
+        run: |
+          jq -r '.errors[] | "\(.file)  \(.code)  \(.message)"' /tmp/schema.json

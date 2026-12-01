@@ -466,6 +466,13 @@ class Audit:
                 self.check(node["inLanguage"] == doc.lang, "CONTENT_LANGUAGE", doc, location, "inLanguage differs from html[lang]")
             if article:
                 self.check(norm(node.get("headline")) == doc.h1, "ARTICLE_HEADLINE", doc, location, "Article headline must equal the complete visible H1")
+                # Post do blog diz quando foi publicado. O datePublished nasce da linha
+                # visivel ("Publicado em ..."), entao exigi-lo aqui exige a linha na pagina.
+                # Vale so para o blog: ficha de ativo e pagina de referencia viva, sem data
+                # de publicacao — por isso o dateModified basta nelas.
+                if doc.path.as_posix().startswith("blog/"):
+                    self.check("datePublished" in node, "ARTICLE_PUBLISHED", doc, location,
+                               "Blog post has no datePublished (the page never says when it was published)")
         if article or webpage or product:
             for key in DATE_LABELS:
                 if key in node:
